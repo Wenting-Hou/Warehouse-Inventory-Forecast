@@ -1,0 +1,77 @@
+project:
+  name: warehouse-inventory-analytics
+  seed: 19
+  status: planning
+
+data:
+  warehouse:
+    analysis_years: [2012, 2013, 2014, 2015, 2016]
+    target_series: 300
+    missing_dates: exclude_and_log
+    ambiguous_quantities: exclude_and_log
+    exact_duplicates: retain_pending_evidence
+  m5:
+    target_series: 100
+    downloaded: false
+  week_ending: SUN
+  exclude_incomplete_weeks: true
+
+sampling:
+  use_development_data_only: true
+  minimum_history_weeks: 104
+  stratify_by_location_and_demand: true
+
+validation:
+  strategy: expanding_window
+  folds: 3
+  validation_weeks_per_fold: 13
+  calibration_weeks: 26
+  test_weeks: 26
+  exact_date_boundaries: null
+  require_fully_observed_training_targets: true
+
+features:
+  lag_weeks: [1, 2, 3, 4, 8, 13, 26, 52]
+  rolling_windows: [4, 8, 13, 26]
+  future_realized_prices_allowed: false
+
+forecasting:
+  cumulative_horizons_weeks: [2, 3, 4]
+  baselines:
+    - moving_average
+    - seasonal_naive
+    - croston
+  primary_model: gradient_boosting
+  quantiles: [0.50, 0.75, 0.90, 0.95, 0.99]
+  fit_datasets_separately: true
+  clip_negative_predictions: true
+  retraining_schedule: null
+
+inventory:
+  review_interval_weeks: 1
+  lead_times_weeks: [1, 2, 3]
+  protection_horizon: lead_time_plus_review_interval
+  order_timing: end_of_week
+  arrival_timing: start_of_week_t_plus_L_plus_1
+  fulfillment: lost_sales
+  calibration_fill_rate_target: 0.95
+  quantity_rounding: ceiling
+  initialization_rule: null
+  warmup_weeks: null
+  report_actual_cost_savings: false
+
+evaluation:
+  point_metrics: [mae, wape, bias]
+  quantile_metrics: [pinball_loss, empirical_coverage]
+  inventory_metrics:
+    - unit_fill_rate
+    - average_on_hand
+    - lost_units
+    - shortage_week_frequency
+  report_by_segment_and_location: true
+
+replication:
+  m5_feature_sets:
+    - history_and_identifiers
+    - history_identifiers_and_calendar
+    - history_identifiers_calendar_and_lagged_prices
