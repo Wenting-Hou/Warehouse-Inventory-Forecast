@@ -216,3 +216,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Local environments
+.venv/
+venv/
+
+# Datasets and generated intermediates
+data/raw/
+data/interim/
+data/processed/
+
+# Generated artifacts
+outputs/models/
+outputs/cache/
+outputs/logs/
+
+# Local notebook state
+.ipynb_checkpoints/
