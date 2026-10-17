@@ -1,25 +1,67 @@
 project:
-  name: warehouse-inventory-analytics
+  name: favorita-demand-inventory
   seed: 19
-  status: planning
+  status: chunk1_data_foundation
 
 data:
-  warehouse:
-    analysis_years: [2012, 2013, 2014, 2015, 2016]
-    target_series: 300
-    missing_dates: exclude_and_log
-    ambiguous_quantities: exclude_and_log
-    exact_duplicates: retain_pending_evidence
-  m5:
-    target_series: 100
-    downloaded: false
-  week_ending: SUN
-  exclude_incomplete_weeks: true
+  source: Corporacion Favorita Grocery Sales Forecasting (Kaggle, 2017)
+  raw_dir: data/raw
+  processed_dir: data/processed
+  window_start: "2014-04-07"        # first full Monday-Sunday week after promotion flags begin (2014-04-01)
+  window_end: "2017-08-13"          # last full Monday-Sunday week; Aug 14-15, 2017 is a partial week and is dropped
+  week_start: MON                   # weeks run Monday to Sunday, labeled by the Monday
+  families_included:                # 19 families with complete records (no missing-record blocks)
+    - AUTOMOTIVE
+    - BEAUTY
+    - BREAD/BAKERY
+    - CLEANING
+    - DAIRY
+    - DELI
+    - EGGS
+    - FROZEN FOODS
+    - GROCERY I
+    - GROCERY II
+    - HARDWARE
+    - LAWN AND GARDEN
+    - LINGERIE
+    - LIQUOR,WINE,BEER
+    - MEATS
+    - PERSONAL CARE
+    - POULTRY
+    - PREPARED FOODS
+    - SEAFOOD
+  stores_excluded: [12, 14, 18, 20, 21, 22, 24, 25, 29, 30, 36, 42, 52]   # late openings or temporary closures; store 53 is kept for the earthquake test
+  demand_definition: positive_sales_only   # returns (negative rows) kept in a separate column, not netted
+  zero_fill: first_sale_to_window_end      # no future information used to decide when an item stopped selling
+
+eligibility:
+  first_sale_by: "2014-08-18"       # 104 weeks of history before calibration starts
+  active_window_start: "2016-05-16" # must sell at least once in the 13 weeks before calibration
+  active_window_end: "2016-08-14"
+
+flags:
+  supply_gap_max_coverage: 0.25     # zero week while fewer than 25% of the stores carrying the item sold it
+  supply_gap_min_stores: 10         # only judge coverage for items carried by at least 10 stores
+  long_gap_weeks: 8                 # weeks 8 and later of a no-sales run are excluded from training and scoring
+  extreme_multiple: 10              # a week at 10x the series' typical selling week is flagged extreme
+  never_cap_december: true
+  never_cap_earthquake: true
+  earthquake_start: "2016-04-11"
+  earthquake_end: "2016-05-30"      # week labeled May 30 covers May 30 to Jun 5, 2016
+
+splits:                             # inclusive Monday labels; each week belongs to exactly one block
+  train:  ["2014-04-07", "2015-11-09"]
+  val1:   ["2015-11-16", "2016-02-08"]
+  val2:   ["2016-02-15", "2016-05-09"]
+  val3:   ["2016-05-16", "2016-08-08"]
+  calib:  ["2016-08-15", "2017-02-06"]
+  test:   ["2017-02-13", "2017-08-07"]
 
 sampling:
   use_development_data_only: true
   minimum_history_weeks: 104
   stratify_by_location_and_demand: true
+  target_series: 3000
 
 validation:
   strategy: expanding_window
@@ -27,13 +69,13 @@ validation:
   validation_weeks_per_fold: 13
   calibration_weeks: 26
   test_weeks: 26
-  exact_date_boundaries: null
+  exclude_earthquake_weeks_from_selection: true
   require_fully_observed_training_targets: true
 
 features:
   lag_weeks: [1, 2, 3, 4, 8, 13, 26, 52]
   rolling_windows: [4, 8, 13, 26]
-  future_realized_prices_allowed: false
+  same_week_transactions_and_oil_allowed: false   # use lagged values only
 
 forecasting:
   cumulative_horizons_weeks: [2, 3, 4]
@@ -43,7 +85,6 @@ forecasting:
     - croston
   primary_model: gradient_boosting
   quantiles: [0.50, 0.75, 0.90, 0.95, 0.99]
-  fit_datasets_separately: true
   clip_negative_predictions: true
   retraining_schedule: null
 
@@ -55,7 +96,7 @@ inventory:
   arrival_timing: start_of_week_t_plus_L_plus_1
   fulfillment: lost_sales
   calibration_fill_rate_target: 0.95
-  quantity_rounding: ceiling
+  quantity_rounding: ceiling        # check for items sold by weight (meats, poultry), where units are kilograms
   initialization_rule: null
   warmup_weeks: null
   report_actual_cost_savings: false
@@ -69,9 +110,3 @@ evaluation:
     - lost_units
     - shortage_week_frequency
   report_by_segment_and_location: true
-
-replication:
-  m5_feature_sets:
-    - history_and_identifiers
-    - history_identifiers_and_calendar
-    - history_identifiers_calendar_and_lagged_prices

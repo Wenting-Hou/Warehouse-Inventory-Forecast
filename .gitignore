@@ -239,3 +239,12 @@ outputs/logs/
 
 # Local notebook state
 .ipynb_checkpoints/
+
+# Project data and generated outputs (share data through the team Drive folder, not Git)
+data/*
+!data/README.md
+outputs/
+*.parquet
+*.duckdb
+*.7z
+*.zip
