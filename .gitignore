@@ -243,6 +243,8 @@ outputs/logs/
 # Project data and generated outputs (share data through the team Drive folder, not Git)
 data/*
 !data/README.md
+!data/FEATURES.md
+!data/FORECASTS.md
 outputs/
 *.parquet
 *.duckdb
