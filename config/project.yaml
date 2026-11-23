@@ -78,7 +78,7 @@ features:
   same_week_transactions_and_oil_allowed: false   # use lagged values only
 
 forecasting:
-  cumulative_horizons_weeks: [2, 3, 4]
+  cumulative_horizons_weeks: [1, 2, 3, 4]
   baselines:
     - moving_average
     - seasonal_naive
@@ -89,17 +89,18 @@ forecasting:
   retraining_schedule: null
 
 inventory:
-  review_interval_weeks: 1
-  lead_times_weeks: [1, 2, 3]
+  lead_times_weeks: [1, 2, 3, 4]
   protection_horizon: lead_time_plus_review_interval
   order_timing: end_of_week
-  arrival_timing: start_of_week_t_plus_L_plus_1
+  arrival_timing: start_of_week_t_plus_L
   fulfillment: lost_sales
   calibration_fill_rate_target: 0.95
+  shortage_to_holding_cost_ratios: [2, 5, 10]
   quantity_rounding: ceiling        # check for items sold by weight (meats, poultry), where units are kilograms
   initialization_rule: null
   warmup_weeks: null
   report_actual_cost_savings: false
+  shelf_life_weeks_by_family: {}
 
 evaluation:
   point_metrics: [mae, wape, bias]
