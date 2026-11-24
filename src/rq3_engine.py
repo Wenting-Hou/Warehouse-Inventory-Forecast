@@ -10,7 +10,78 @@ import math
 import numpy as np
 import pandas as pd
 
-MODELS = ('Moving Average (4-week)', 'Seasonal Naive (52-week)', 'Croston (alpha=0.1)')
+MODELS = (
+    'Moving Average (4-week)',
+    'Seasonal Naive (52-week)',
+    'Croston (alpha=0.1)'
+)
+
+
+# Assumptions agreed for Chunk 2, October 27.
+SHELF_LIFE_WEEKS = {
+    "BREAD/BAKERY": 1,
+    "DELI": 1,
+    "PREPARED FOODS": 1,
+    "SEAFOOD": 1,
+    "MEATS": 1,
+    "POULTRY": 1,
+    "DAIRY": 2,
+    "EGGS": 3,
+}
+
+LEAD_TIME_SCENARIOS = (1, 2, 3, 4)
+
+
+
+def shelf_life_for_family(family, adjustment=0):
+    """Return assumed shelf life in weeks.
+
+    None means no spoilage. Family names must be valid
+    when provided.
+    """
+    if adjustment not in (-1, 0, 1):
+        raise ValueError(
+            "adjustment must be -1, 0 or 1"
+        )
+
+    if family is None:
+        return None  # Backward compatibility
+
+    family = str(family).strip().upper()
+
+    valid_families = {
+        "AUTOMOTIVE", "BABY CARE", "BEAUTY",
+        "BEVERAGES", "BOOKS", "BREAD/BAKERY",
+        "CELEBRATION", "CLEANING", "DAIRY",
+        "DELI", "EGGS", "FROZEN FOODS",
+        "GROCERY I", "GROCERY II", "HARDWARE",
+        "HOME AND KITCHEN I", "HOME AND KITCHEN II",
+        "HOME APPLIANCES", "HOME CARE",
+        "LADIESWEAR", "LAWN AND GARDEN",
+        "LINGERIE", "LIQUOR,WINE,BEER",
+        "MAGAZINES", "MEATS", "PERSONAL CARE",
+        "PET SUPPLIES", "PLAYERS AND ELECTRONICS",
+        "POULTRY", "PREPARED FOODS",
+        "PRODUCE", "SCHOOL AND OFFICE SUPPLIES",
+        "SEAFOOD"
+    }
+
+    if family not in valid_families:
+        raise ValueError(
+            f"Unknown product family: {family}"
+        )
+
+    base = SHELF_LIFE_WEEKS.get(family)
+
+    if base is None:
+        return None
+
+    return max(1, base + adjustment)
+
+
+def lead_time_scenarios_stub():
+    return LEAD_TIME_SCENARIOS
+
 
 
 def forecast_next(history, model):
@@ -89,81 +160,147 @@ def forecast_horizon(history, model, horizon):
     raise ValueError(f"Unknown model: {model}")
 
 
-def simulate(weeks, model, lead_time=1, initial_stock=0,
-             safety_weeks=0.0, history=(), initial_pipeline=None):
-    """Simulate weekly inventory with end-of-week ordering.
 
-    An order placed at the end of week t with lead time L
-    arrives at the beginning of week t + L.
+def simulate(
+    weeks,
+    model,
+    lead_time=1,
+    initial_stock=0,
+    safety_weeks=0.0,
+    history=(),
+    initial_pipeline=None,
+    family=None,
+    shelf_life_adjustment=0,
+):
+    """Weekly lost-sales simulation with FIFO and optional spoilage.
+
+    Orders placed after week t arrive at start of week t+L.
+    Initial stock is treated as a fresh batch at period start.
     """
-    if not isinstance(lead_time, (int, np.integer)) or lead_time < 1:
-        raise ValueError("lead_time must be a positive integer")
+
+    if (
+        not isinstance(lead_time, (int, np.integer))
+        or isinstance(lead_time, (bool, np.bool_))
+        or lead_time not in LEAD_TIME_SCENARIOS
+    ):
+        raise ValueError("lead_time must be an integer from 1 to 4")
+
+    if initial_pipeline is not None:
+        raise ValueError("Initial pipeline must be empty")
 
     if (
         not np.isfinite(initial_stock)
-        or not np.isfinite(safety_weeks)
         or initial_stock < 0
+        or not np.isfinite(safety_weeks)
         or safety_weeks < 0
     ):
-        raise ValueError(
-            "Initial stock and safety multiplier must be finite "
-            "and nonnegative"
-        )
+        raise ValueError("Invalid initial stock or safety multiplier")
 
-    if initial_pipeline is not None:
-        raise ValueError(
-            "initial_pipeline not implemented; start with empty pipeline"
-        )
-
-    hist = list(map(float, history))
+    hist = [float(x) for x in history]
 
     if any(not np.isfinite(x) or x < 0 for x in hist):
-        raise ValueError(
-            "Historical demand must be finite and nonnegative"
-        )
+        raise ValueError("Invalid historical demand")
 
-    stock = float(initial_stock)
+    shelf_life = shelf_life_for_family(
+        family,
+        shelf_life_adjustment,
+    )
+
+    # Each batch records receipt week and remaining quantity.
+    # Initial stock is assumed fresh, with receipt week 0.
+    batches = (
+        [{"arrival_week": 0, "quantity": float(initial_stock)}]
+        if initial_stock > 0 else []
+    )
+
     pipeline = {}
     rows = []
 
-    for i, r in enumerate(weeks.itertuples(index=False)):
-        wk = r.wk
-        d = float(r.units)
-        exclude = bool(r.exclude_week)
+    for t, row in enumerate(weeks.itertuples(index=False)):
+        
+        demand = float(row.units)
 
-        if not np.isfinite(d) or d < 0:
-            raise ValueError(
-                "units must be finite and nonnegative"
-            )
-
-        # Receive orders arriving at the start of this week
-        received = pipeline.pop(i, 0.0)
-        stock += received
-
-        # Fulfill current-week demand
-        fulfilled = min(stock, d)
-        lost = d - fulfilled
-        stock -= fulfilled
-
-        # Update history after observing current-week demand
-        hist.append(d)
-
-        # Forecast future demand
-       
-        # Forecast every week in the replenishment horizon
-        future_forecasts = forecast_horizon(
-            hist,
-            model,
-            horizon=lead_time
+        # Flagged weeks are excluded from forecasting history
+        # and primary scoring, but not physical inventory flow.
+        raw_exclude = getattr(
+            row, "exclude_week", False
         )
 
-        # Forecast for next week, retained for dashboard plotting
-        prediction = float(future_forecasts[0])
+        exclude = (
+            False
+            if pd.isna(raw_exclude)
+            else bool(raw_exclude)
+        )
 
-        # Expected total demand during supplier lead time
-        lead_time_demand = float(future_forecasts.sum())
+        # Genuine zero-sales weeks remain valid demand
+        # observations unless explicitly excluded.
 
-        # Safety stock based on recent observed demand variability
+
+        if not np.isfinite(demand) or demand < 0:
+            raise ValueError("Demand must be finite and nonnegative")
+
+        starting_stock = sum(b["quantity"] for b in batches)
+
+        # 1. Receive scheduled deliveries.
+        received = pipeline.pop(t, 0.0)
+
+        if received > 0:
+            batches.append({
+                "arrival_week": t,
+                "quantity": float(received),
+            })
+
+        # Inventory available immediately after deliveries.
+        available = sum(b["quantity"] for b in batches)
+
+        # 2. Fulfill demand using FIFO.
+        remaining_demand = demand
+        fulfilled = 0.0
+
+        for batch in batches:
+            sold = min(batch["quantity"], remaining_demand)
+            batch["quantity"] -= sold
+            remaining_demand -= sold
+            fulfilled += sold
+
+            if remaining_demand <= 0:
+                break
+
+        lost = max(0.0, demand - fulfilled)
+
+        # 3. Expire batches at the end of their last usable week.
+        spoiled = 0.0
+        surviving = []
+
+        for batch in batches:
+            if shelf_life is not None:
+                age = t - batch["arrival_week"] + 1
+                expired = age >= shelf_life
+            else:
+                expired = False
+
+            if expired:
+                spoiled += batch["quantity"]
+            elif batch["quantity"] > 1e-10:
+                surviving.append(batch)
+
+        batches = surviving
+        ending_stock = sum(b["quantity"] for b in batches)
+
+        # 4. Update forecast history only for eligible weeks.
+        if not exclude:
+            hist.append(demand)
+
+        # 5. Forecast cumulative lead-time demand.
+        forecasts = forecast_horizon(
+            hist,
+            model,
+            horizon=lead_time,
+        )
+
+        prediction = float(forecasts[0])
+        lead_time_demand = float(forecasts.sum())
+
         recent = np.asarray(hist[-13:], dtype=float)
 
         sigma = (
@@ -175,107 +312,382 @@ def simulate(weeks, model, lead_time=1, initial_stock=0,
             safety_weeks * sigma * math.sqrt(lead_time)
         )
 
-        # Order-up-to target
         target = math.ceil(
             lead_time_demand + safety_stock
         )
 
-
-        # Account for outstanding orders
+        # 6. Reorder after spoiled stock has been removed.
         on_order = sum(pipeline.values())
 
-        # Calculate replenishment quantity
-        order = max(0.0, target - stock - on_order)
+        order = max(
+            0.0,
+            target - ending_stock - on_order,
+        )
 
-        # Schedule delivery
+        arrival_week = np.nan
+
         if order > 0:
-            arrival_week = i + lead_time
-
+            arrival_week = t + lead_time
             pipeline[arrival_week] = (
                 pipeline.get(arrival_week, 0.0) + order
             )
 
-        # Record weekly results
+        # Approximate weekly average shelf inventory.
+        # Beginning stock is measured after deliveries.
+        # Ending stock is measured after sales and spoilage.
+        average_week_stock = (
+            available + ending_stock
+        ) / 2.0
+
         rows.append({
-            "wk": wk,
-            "demand": d,
-            "forecast_next": prediction,
-            "target_stock": target,
+            "wk": row.wk,
+            "starting_stock": starting_stock,
             "received": received,
+            "available_stock": available,
+            "demand": demand,
             "fulfilled": fulfilled,
             "lost_units": lost,
-            "ending_stock": stock,
-            "on_order": on_order,
-            "order_qty": order,
-            "exclude_week": exclude,
+            "spoiled_units": spoiled,
+            "ending_stock": ending_stock,
+            "average_week_stock": average_week_stock,
+            "forecast_next": prediction,
             "lead_time_demand": lead_time_demand,
             "safety_stock": safety_stock,
+            "target_stock": target,
+            "on_order": on_order,
+            "order_qty": order,
+            "order_arrival_week": arrival_week,
+            "exclude_week": exclude,
         })
 
     return pd.DataFrame(rows)
 
 
+
+
 def score(results):
-    v = results.loc[~results.exclude_week]
-    demand = v.demand.sum()
-    return dict(fill_rate=float(v.fulfilled.sum()/demand) if demand else float('nan'),
-                average_stock=float(v.ending_stock.mean()),
-                lost_units=float(v.lost_units.sum()),
-                total_ordered=float(v.order_qty.sum()),
-                scored_weeks=len(v))
+    valid = results.loc[
+        ~results["exclude_week"].astype(bool)
+    ]
+
+    total_demand = valid["demand"].sum()
+
+    return {
+        "fill_rate": (
+            float(valid["fulfilled"].sum() / total_demand)
+            if total_demand > 0 else float("nan")
+        ),
+        "average_stock": float(
+            valid["average_week_stock"].mean()
+        ),
+        "lost_units": float(valid["lost_units"].sum()),
+        "spoiled_units": float(valid["spoiled_units"].sum()),
+        "total_ordered": float(valid["order_qty"].sum()),
+        "scored_weeks": len(valid),
+    }
 
 
-def evaluate_calibration(series, lead_time=1, safety_grid=(0, 0.5, 1, 1.5, 2, 3, 4), target_fill=0.95):
-    """Tune each model on calib; test remains untouched.
 
-    Initial inventory is identical across methods, based on pre-calibration
-    average demand and a common protection period. All orders start empty.
+def initial_stock_for_run(history, model, lead_time, safety_weeks):
+    """Calculate method-specific initial stock without future demand."""
+
+    hist = np.asarray(history, dtype=float)
+
+    if len(hist) == 0:
+        raise ValueError("Initial stock requires prior demand history")
+
+    expected_demand = forecast_horizon(
+        hist,
+        model,
+        horizon=lead_time
+    ).sum()
+
+    recent = hist[-13:]
+
+    sigma = (
+        float(recent.std(ddof=1))
+        if len(recent) > 1 else 0.0
+    )
+
+    safety_stock = (
+        safety_weeks * sigma * math.sqrt(lead_time)
+    )
+
+    return math.ceil(expected_demand + safety_stock)
+
+# Use same initial stock for all models, so different policies are more comparable.
+def common_initial_stock(
+    history,
+    lead_time,
+    lookback=13,
+    initial_safety_multiplier=1.0,
+):
+    """Calculate a common initial stock for all forecast models.
+
+    Uses only eligible demand observations before the
+    simulation period.
+
+    The initial stock is independent of forecast model
+    and calibrated safety multiplier.
     """
-    series = series.sort_values('wk').copy()
-    before = series.loc[series.split.isin(['train','val1','val2','val3'])]
-    calib = series.loc[series.split.eq('calib'), ['wk','units','exclude_week']]
+    if not isinstance(lead_time, (int, np.integer)) or lead_time < 1:
+        raise ValueError("lead_time must be a positive integer")
+
+    if lookback < 1:
+        raise ValueError("lookback must be positive")
+
+    hist = np.asarray(history, dtype=float)
+
+    if hist.size == 0:
+        raise ValueError("Need pre-test demand history")
+
+    if not np.all(np.isfinite(hist)) or np.any(hist < 0):
+        raise ValueError("History must be finite and nonnegative")
+
+    recent = hist[-lookback:]
+
+    mean_demand = float(recent.mean())
+
+    sigma = (
+        float(recent.std(ddof=1))
+        if len(recent) > 1
+        else 0.0
+    )
+
+    expected_demand = mean_demand * lead_time
+
+    safety_stock = (
+        initial_safety_multiplier
+        * sigma
+        * math.sqrt(lead_time)
+    )
+
+    return max(
+        0,
+        math.ceil(expected_demand + safety_stock)
+    )
+
+def evaluate_calibration(
+    series,
+    lead_time=1,
+    safety_grid=(0, 0.5, 1, 1.5, 2, 3, 4),
+    target_fill=0.95,
+    family=None,
+    shelf_life_adjustment=0,
+):
+    """Calibrate safety stock using pre-calibration history.
+
+    Each candidate is simulated with the selected family's
+    spoilage assumptions.
+
+    The selected safety multiplier minimizes average stock
+    among candidates reaching the target fill rate.
+    """
+
+    series = series.sort_values("wk").copy()
+
+    before = series.loc[
+        series.split.isin([
+            "train", "val1", "val2", "val3"
+        ])
+    ]
+
+    calib = series.loc[
+        series.split.eq("calib"),
+        ["wk", "units", "exclude_week"]
+    ]
+
     if calib.empty or before.empty:
-        raise ValueError('Need prior history and calibration weeks')
-    hist = before.units.to_numpy(dtype=float)
-    init = math.ceil(float(np.mean(hist[-13:])) * (lead_time))
-    summaries, traces = [], {}
+        raise ValueError(
+            "Need prior history and calibration weeks"
+        )
+
+    # Excluded weeks do not enter forecast history.
+    hist = before.loc[
+        ~before.exclude_week.fillna(False).astype(bool),
+        "units"
+    ].to_numpy(dtype=float)
+
+    
+    # Same initial inventory for every model and safety
+    # multiplier within this calibration experiment.
+    init = common_initial_stock(
+        history=hist,
+        lead_time=lead_time,
+        lookback=13,
+        initial_safety_multiplier=1.0,
+    )
+
+    summaries = []
+    traces = []
+
     for model in MODELS:
         candidates = []
+
         for z in safety_grid:
-            out = simulate(calib, model, lead_time, init, z, hist)
-            met = score(out)
-            candidates.append((float(z), out, met))
-        feasible = [c for c in candidates if np.isfinite(c[2]['fill_rate']) and c[2]['fill_rate'] >= target_fill]
-        # Prefer lowest average inventory among feasible; otherwise highest fill rate.
-        chosen = (min(feasible, key=lambda c: (c[2]['average_stock'], c[0])) if feasible
-                  else max(candidates, key=lambda c: (np.nan_to_num(c[2]['fill_rate'], nan=-1), -c[2]['average_stock'])))
-        z, out, met = chosen
-        summaries.append(dict(model=model, safety_multiplier=z, initial_stock=init,
-                              meets_target=bool(met['fill_rate'] >= target_fill), **met))
-        traces[model] = out
-    return pd.DataFrame(summaries), traces
+            # Reuse the shared initial inventory.
+            # Only replenishment decisions differ.
 
 
-def evaluate_test(series, calibrated, lead_time=1):
-    """Test with frozen safety parameters, no test-period tuning.
+            # Spoilage is included during calibration.
+            out = simulate(
+                calib,
+                model,
+                lead_time=lead_time,
+                initial_stock=init,
+                safety_weeks=z,
+                history=hist,
+                family=family,
+                shelf_life_adjustment=shelf_life_adjustment,
+            )
 
-    History through calib is permitted for online forecasts; inventory starts
-    at a common pre-test baseline (no carry-over from calibration).
+            metrics = score(out)
+
+            candidates.append(
+                (float(z), init, out, metrics)
+            )
+
+        feasible = [
+            candidate
+            for candidate in candidates
+            if np.isfinite(candidate[3]["fill_rate"])
+            and candidate[3]["fill_rate"] >= target_fill
+        ]
+
+        if feasible:
+            chosen = min(
+                feasible,
+                key=lambda candidate: (
+                    candidate[3]["average_stock"],
+                    candidate[0]
+                )
+            )
+        else:
+            chosen = max(
+                candidates,
+                key=lambda candidate: (
+                    np.nan_to_num(
+                        candidate[3]["fill_rate"],
+                        nan=-1
+                    ),
+                    -candidate[3]["average_stock"]
+                )
+            )
+
+        z, init, out, metrics = chosen
+
+        summaries.append({
+            "model": model,
+            "family": family,
+            "safety_multiplier": z,
+            "initial_stock": init,
+            "meets_target": bool(
+                np.isfinite(metrics["fill_rate"])
+                and metrics["fill_rate"] >= target_fill
+            ),
+            **metrics
+        })
+
+        traces.append((model, out))
+
+    return pd.DataFrame(summaries), dict(traces)
+
+
+
+def evaluate_test(
+    series,
+    calibrated,
+    lead_time=1,
+    family=None,
+    shelf_life_adjustment=0,
+    initial_lookback=13,
+    initial_safety_multiplier=1.0,
+):
+    """Evaluate models using common initial inventory.
+
+    - All models start with the same stock.
+    - Initial stock uses pre-test demand only.
+    - Each model retains its calibrated safety multiplier.
+    - Family-specific spoilage remains enabled.
+    - Test data is not used to initialize stock.
     """
-    series = series.sort_values('wk').copy()
-    before = series.loc[~series.split.eq('test') & (series.wk < series.loc[series.split.eq('test'),'wk'].min())]
-    test = series.loc[series.split.eq('test'), ['wk','units','exclude_week']]
-    if test.empty or before.empty:
-        raise ValueError('Need prior history and test weeks')
-    hist = before.units.to_numpy(dtype=float)
 
-    # Freeze the initial stock chosen during calibration
-    init = int(calibrated["initial_stock"].iloc[0])
+    series = series.sort_values("wk").copy()
 
-    rows, traces = [], {}
+    test = series.loc[
+        series.split.eq("test"),
+        ["wk", "units", "exclude_week"]
+    ]
+
+    if test.empty:
+        raise ValueError("Need test weeks")
+
+    test_start = test["wk"].min()
+
+    before = series.loc[
+        series.wk < test_start
+    ]
+
+    if before.empty:
+        raise ValueError(
+            "Need demand history before test"
+        )
+
+    # Excluded weeks are not used for initialization
+    # or forecasting history.
+    hist = before.loc[
+        ~before.exclude_week.fillna(False).astype(bool),
+        "units"
+    ].to_numpy(dtype=float)
+
+    if len(hist) == 0:
+        raise ValueError(
+            "No eligible pre-test demand observations"
+        )
+
+    # IMPORTANT:
+    # Calculate initial inventory ONCE.
+    # It does not depend on model or safety multiplier.
+    shared_initial_stock = common_initial_stock(
+        history=hist,
+        lead_time=lead_time,
+        lookback=initial_lookback,
+        initial_safety_multiplier=initial_safety_multiplier,
+    )
+
+    rows = []
+    traces = {}
+
     for r in calibrated.itertuples(index=False):
-        out = simulate(test, r.model, lead_time, init, r.safety_multiplier, hist)
-        rows.append(dict(model=r.model, safety_multiplier=r.safety_multiplier,
-                         initial_stock=init, **score(out)))
+
+        # Safety multiplier is frozen from calibration.
+        # Only the replenishment policy differs by model.
+        out = simulate(
+            test,
+            r.model,
+            lead_time=lead_time,
+            initial_stock=shared_initial_stock,
+            safety_weeks=r.safety_multiplier,
+            history=hist,
+            family=family,
+            shelf_life_adjustment=shelf_life_adjustment,
+        )
+
+        metrics = score(out)
+
+        rows.append({
+            "model": r.model,
+            "family": family,
+            "lead_time": lead_time,
+            "safety_multiplier": r.safety_multiplier,
+            "initial_stock": shared_initial_stock,
+            "meets_target": bool(
+                np.isfinite(metrics["fill_rate"])
+                and metrics["fill_rate"] >= 0.95
+            ),
+            **metrics,
+        })
+
         traces[r.model] = out
+
     return pd.DataFrame(rows), traces

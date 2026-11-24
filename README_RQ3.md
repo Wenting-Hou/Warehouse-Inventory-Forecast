@@ -1,123 +1,140 @@
-# RQ3 — Weekly Inventory Simulation
+# RQ3 — Forecast-Based Inventory Policy Optimization
 
 ## Overview
 
-RQ3 evaluates how demand forecasting methods affect inventory availability, lost sales, and average stock under different replenishment lead times and safety-stock settings.
+**Research Question 3:** Which forecasting approach achieves higher service levels with less inventory?
 
-The simulator uses `src/rq3_engine.py` as its primary implementation.
+RQ3 compares forecast-driven replenishment policies under different demand segments, product families, supplier lead times, and shelf-life assumptions. The primary decision rule is to identify policies meeting a **95% unit fill-rate target** and, among those policies, select the one with the lowest average inventory. Lost units and spoiled units provide additional operational outcomes.
 
-## 1. Forecasting Benchmarks
+The simulation engine is implemented in `src/rq3_engine.py`, with the interactive dashboard in `rq3_dashboard.py`.
 
-Three forecasting benchmarks are supported:
+## 1. Benchmark Data and Demand Segmentation
 
-- **MA-4:** Four-week moving average, with recursive predictions for multiweek horizons.
-- **Seasonal Naive (52-week):** Uses demand from the corresponding week of the previous year.
-- **Classic Croston (α = 0.10):** Estimates demand for intermittent series using smoothed positive demand sizes and intervals.
+The project uses the **3,000 store–item series already selected** in `data/processed/chosen_series_3000.csv`: **750 series per demand segment** (Smooth, Erratic, Intermittent, and Lumpy). This is an existing benchmark selection, not a new sample to generate in the dashboard.
 
-`benchmark_results.csv` contains aggregate validation metrics, not weekly forecasts.
+Product-family metadata is available in `data/processed/items.parquet`. The processed panel, calendar, and store information are stored under `data/processed/`. The dashboard's sidebar filters select a subset of the benchmark by demand segment, product family, store, and item.
 
-## 2. Weekly Inventory Convention
+A dashboard evaluation of 20, 100, or another number of series is a **subset of the selected benchmark**, not the benchmark's total size. Every comparison should report the number of successfully evaluated series. All three forecasting methods should be compared on the same series and held-out weeks.
 
-The simulation follows this sequence:
+The equal-sized segment sample is designed for comparisons across demand types; its unweighted aggregate is **not representative of the full population's segment distribution**. Segment-specific results should be reported, and population-level claims require appropriate weighting.
 
-1. Receive scheduled deliveries at the beginning of week t.
-2. Fulfill demand during week t using available inventory.
-3. Record fulfilled units and lost sales.
-4. Observe current-week demand.
-5. Update forecasting history using eligible observations.
-6. Forecast future demand and place a replenishment order at the end of week t.
+## 2. Forecasting Methods
 
-An order placed at the end of week t with lead time L arrives at the **beginning of week t+L**, before that week's demand.
+Three forecasting benchmarks are evaluated:
 
-Lead-time scenarios are **L = 1, 2, 3, and 4 weeks**.
+- **Moving Average (4-week; MA-4):** Uses the four most recent eligible observations, with recursive predictions for multiweek horizons.
+- **Seasonal Naive (52-week):** Uses the observation 52 eligible positions earlier in the current implementation. This may differ from the same *calendar week* in the prior year when observations are excluded.
+- **Classic Croston (α = 0.10):** Estimates intermittent demand using smoothed positive demand sizes and intervals.
 
-For example:
+`data/processed/benchmark_results.csv` contains aggregate forecasting benchmark metrics, **not** the simulator's weekly inventory traces or held-out inventory-policy results.
 
-- L = 1: order at end of week 0, delivery at start of week 1.
-- L = 2: order at end of week 0, delivery at start of week 2.
-- L = 4: order at end of week 0, delivery at start of week 4.
+## 3. Weekly Inventory Simulation
 
-## 3. Dynamic Order-Up-To Policy
+For each simulated week, the engine:
 
-The inventory target is calculated as:
+1. Receives deliveries scheduled for the beginning of the week.
+2. Fulfills recorded weekly demand from available inventory using first-in, first-out (FIFO) allocation.
+3. Records fulfilled demand and unmet demand (lost units; no backorders).
+4. Removes stock that expires at the end of its shelf-life week.
+5. Updates eligible forecasting history after observing the week's demand.
+6. Forecasts lead-time demand and places a replenishment order at the end of the week.
 
-<img width="280" height="140" alt="image" src="https://github.com/user-attachments/assets/89386887-1c34-4c90-a9db-5fcf77b4e892" />
+An order placed at the end of week **t** with lead time **L** arrives at the beginning of week **t + L**, before that week's demand. Supplier lead-time scenarios are **1, 2, 3, and 4 weeks**.
 
-**Inventory Target = Forecast Demand During Lead Time + Safety Stock**
+Historical sales are used as a **proxy for demand**. Historical stockouts may have suppressed observed sales, so simulated lost units are not direct measurements of real-world lost sales.
 
-Where:
+## 4. Forecast-Based Order-Up-To Policy
 
-<img width="660" height="260" alt="image" src="https://github.com/user-attachments/assets/5150a473-d7d4-4065-baa3-9786ed1539b8" />
+The replenishment target is:
 
-## 4. Calibration
+**Target stock = Forecast demand during lead time + Safety stock**
 
-Safety-stock multipliers are calibrated separately for each forecasting model using the calibration period.
+The order quantity is based on the gap between target stock and the current inventory position, including outstanding orders. The safety-stock component uses recent eligible demand variability, a calibrated safety multiplier, and the lead-time assumption.
 
-The target unit fill rate is **95%**.
+The simulator currently rounds order-up-to targets upward with `ceil()`. This is a simplifying assumption for items measured in continuous units, such as kilograms.
 
-For each model:
+## 5. Product-Family Shelf Life and Spoilage
 
-1. Simulate candidate safety-stock multipliers.
-2. Identify candidates achieving at least 95% fill rate.
-3. Select the feasible candidate with the lowest average inventory.
-4. If no candidate reaches 95%, select the candidate with the highest achieved fill rate and report `meets_target=False`.
+The simulator models shelf life by product family:
 
-Calibration results are used to select parameters and should not be interpreted as unbiased out-of-sample performance.
+| Product family | Assumed shelf life |
+| --- | ---: |
+| BREAD/BAKERY, DELI, PREPARED FOODS | 1 week |
+| SEAFOOD, MEATS, POULTRY | 1 week |
+| DAIRY | 2 weeks |
+| EGGS | 3 weeks |
+| Other families | No modeled expiration |
 
-## 5. Test Evaluation
+Inventory is tracked by arrival batch. Older stock is used first, and any unsold units reaching the end of their shelf-life week are removed as **spoiled units**. The dashboard supports a **−1, 0, or +1 week** shelf-life sensitivity adjustment for modeled perishable families, with a minimum of one week.
 
-The test period uses safety-stock multipliers selected during calibration.
+These shelf lives are **modeling assumptions**, not observed item-specific expiration dates. A nonperishable family's zero simulated spoilage means expiration was not modeled; it does not establish that actual waste is zero.
 
-These parameters remain frozen throughout testing.
+## 6. Calibration and Held-Out Testing
 
-Forecasts are updated sequentially using historical observed demand. Current-week actual demand becomes available only after that week's sales have occurred.
+The project retains the existing chronological training, validation, calibration, and test structure.
 
-Future test demand is never used to make earlier inventory decisions.
+### Calibration
 
-## 6. Initial Inventory
+Each forecasting method is evaluated over candidate safety-stock multipliers on the calibration period. Candidates reaching **at least 95% unit fill rate** are considered feasible; among them, the candidate with the lowest average inventory is selected. If none meets the target, the highest-fill-rate candidate is retained for evaluation and marked **not feasible**.
 
-Calibration and test simulations start independently with:
+Calibration is used for parameter selection, **not** as unbiased out-of-sample evidence.
 
-- An empty delivery pipeline.
-- Initial inventory based on the forecasting method's expected demand over its lead time.
-- Additional initial safety stock determined by that method's safety multiplier.
+### Held-out test
 
-The calibration period uses pre-calibration history.
+The selected safety multiplier is frozen before testing. Forecasts are updated sequentially as eligible observations become available; future test demand cannot influence earlier orders. The same store–item series and test period must be used for each method.
 
-The test period uses demand history immediately preceding the test period, including eligible calibration observations.
+The **held-out test results** are the basis for RQ3's main comparisons. A method should not be called the *best feasible policy* unless it meets the stated service target in the comparison being reported.
 
-Initial inventory is recalculated for each model and safety-stock setting rather than using a common fixed quantity.
+## 7. Initial Inventory Assumptions
 
-This is an experimental initialization convention, not continuous physical inventory carryover between calibration and test.
+Actual starting warehouse inventory is unavailable and must be estimated. Calibration and test simulations are initialized independently, with an **empty delivery pipeline** and initially fresh stock; they do not represent uninterrupted physical inventory carryover.
 
-## 7. Excluded Weeks
+- **Calibration:** Initial stock is estimated from eligible pre-calibration history using the forecasting method, lead time, and candidate safety-stock setting.
+- **Held-out test:** A **common initial-stock rule** uses eligible demand history preceding the test period, lead time, and a fixed initialization safety factor. For the same store–item series and lead-time scenario, all forecasting methods start with the **same inventory quantity**.
 
-Weeks marked `exclude_week=True` remain part of the inventory timeline.
+This common test initialization reduces differences attributable solely to starting stock. The early weeks of the simulation can still be sensitive to the fresh-stock and empty-pipeline assumptions.
 
-Their demand still affects stock depletion, fulfilled units, and lost sales.
+## 8. Excluded Weeks
 
-However:
+Weeks marked `exclude_week=True` remain in the physical simulation timeline: deliveries, stock depletion, orders, and expiration can still occur. However, excluded observations do **not** update eligible forecast history and are excluded from scored performance metrics. Eligible zero-sales weeks remain in forecasting history and scoring.
 
-- They are excluded from reported inventory performance metrics.
-- Their observed units are not appended to forecasting history.
-- Excluded observations from the pre-period history are also filtered out.
+Removing excluded observations from a simple history sequence can alter the calendar alignment of the 52-week Seasonal Naive method. This is a methodological limitation when interpreting seasonal comparisons.
 
-This is intended to reduce downward bias from suspected supply-gap periods.
+## 9. Inventory Performance Metrics
 
-**Limitation:** Removing excluded observations from a simple history array can disrupt calendar alignment for the 52-week Seasonal Naive benchmark. A calendar-aware or censored-demand approach is required before final comparisons.
+| Metric | Definition | Preferred direction |
+| --- | --- | --- |
+| `fill_rate` | Fulfilled demand divided by total scored demand | Higher; target ≥ 95% |
+| `average_stock` | Mean weekly midpoint inventory across scored observations | Lower, subject to service target |
+| `lost_units` | Total simulated unmet demand during scored weeks | Lower |
+| `spoiled_units` | Total expired unsold stock during scored weeks | Lower |
 
-## 8. Quantities and Rounding
+Weekly midpoint inventory is calculated using stock available after deliveries and ending stock after sales and spoilage. For multi-series summaries, **pooled unit fill rate** is total fulfilled units divided by total demand; average inventory is averaged over scored series-weeks; lost and spoiled units are summed. Also report the **share of individual series meeting 95%**, because a high pooled fill rate can conceal poor service on some items.
 
-Item quantities may be decimal values, particularly for weighted grocery products.
+The metrics use different aggregation scales: average inventory is a mean, while lost and spoiled units are totals. Compare them with the evaluated series count and scored weeks visible.
 
-The current simulator rounds order-up-to targets upward using `ceil()`, consistent with the project configuration.
+## 10. Family, Segment, and Lead-Time Comparisons
 
-This may be inappropriate for products measured continuously in kilograms. Unit-specific rounding policies are a possible future improvement.
+The dashboard supports comparison by **forecasting method, demand segment, product family, and supplier lead time**. Sidebar selections determine the scope of the evaluated series; Tab 1 presents the corresponding policy trade-offs, and the family/segment analysis summarizes results at broader levels.
 
-## 9. Sampling and Reporting
+The primary comparison is **unit fill rate versus average inventory**, with lost units and spoilage as supporting measures. Family–segment groups with small evaluated counts should be interpreted cautiously. Changes in the winning model across quick samples are preliminary sampling variation, not definitive evidence that a method is universally superior.
 
-The development sample contains approximately 3,000 item-store series, stratified equally across demand segments.
+For the final benchmark, evaluate the eligible selected series using the same test protocol for all three methods. Across 3,000 series, three methods, and four lead-time scenarios, there are **up to 36,000 series–method–lead-time test records**, assuming every evaluation succeeds.
 
-Results should be reported separately by segment.
+## 11. Research Limitations
 
-Unweighted totals from this stratified sample must not be interpreted as population-representative results.
+- **Observed sales versus true demand:** Recorded sales may understate demand during historical stockouts.
+- **Shelf life:** Product-family expiration periods are assumed, not observed item-level dates.
+- **Supplier lead times:** Lead times of 1–4 weeks are fixed scenarios rather than observed supplier variability.
+- **Initial inventory:** Starting stock and an empty delivery pipeline are estimated assumptions.
+- **Seasonal alignment:** Excluding weeks can shift the 52-observation seasonal lag away from the matching calendar week.
+- **Calibration:** Selecting safety multipliers per series can overfit short calibration periods.
+- **Sampling:** Equal segment representation in the 3,000-series benchmark is not population weighting.
+- **Costs:** Monetary holding, shortage, and spoilage costs are not explicitly optimized.
+- **Disruptions:** Standard fixed lead-time scenarios do not, by themselves, model supplier disruptions or other exceptional events.
+
+## 12. Research Interpretation
+
+Forecast accuracy alone does not determine inventory performance. A model with lower prediction error may not provide the best combination of service reliability, inventory efficiency, and spoilage outcomes once its forecasts are used in replenishment decisions.
+
+**Primary decision criterion:** Among policies meeting the **95% unit fill-rate target** on held-out test data, identify the one with the **lowest average inventory** for the reported comparison scope. Report lost units, spoiled units, sample size, and the share of series meeting the target alongside the selected policy.
