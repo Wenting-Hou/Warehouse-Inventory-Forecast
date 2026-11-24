@@ -41,22 +41,13 @@ For example:
 
 The inventory target is calculated as:
 
-\[
-S_t=\left\lceil \sum_{h=1}^{L}\hat D_{t+h}
-+z\sigma_{13}\sqrt{L}\right\rceil
-\]
+<img width="280" height="140" alt="image" src="https://github.com/user-attachments/assets/89386887-1c34-4c90-a9db-5fcf77b4e892" />
+
+**Inventory Target = Forecast Demand During Lead Time + Safety Stock**
 
 Where:
 
-- \(S_t\): target inventory position.
-- \(L\): replenishment lead time.
-- \(\hat D_{t+h}\): forecast demand for future week t+h.
-- \(z\): safety-stock multiplier.
-- \(\sigma_{13}\): sample standard deviation of the most recent 13 eligible demand observations.
-
-The order quantity accounts for remaining on-hand inventory and outstanding orders.
-
-The safety-stock method is an **experimental RQ3 inventory design**, not a forecasting result produced by Wenya.
+<img width="660" height="260" alt="image" src="https://github.com/user-attachments/assets/5150a473-d7d4-4065-baa3-9786ed1539b8" />
 
 ## 4. Calibration
 
