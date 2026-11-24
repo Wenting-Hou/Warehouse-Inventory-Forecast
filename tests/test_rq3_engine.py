@@ -1,11 +1,22 @@
+
+import math
+import numpy as np
 import pandas as pd
+import pytest
+
 from src.rq3_engine import (
+    MODELS,
     forecast_next,
     forecast_horizon,
     simulate,
     score,
-    MODELS,
+    initial_stock_for_run,
+    common_initial_stock,
+    shelf_life_for_family,
+    evaluate_calibration,
+    evaluate_test,
 )
+
 
 import numpy as np
 
@@ -148,6 +159,7 @@ def test_inventory_sequence():
             previous_stock
             + row["received"]
             - row["fulfilled"]
+             - row["spoiled_units"]
         )
 
         assert abs(
@@ -200,29 +212,340 @@ def test_forecast_no_future_leakage():
     )
 
 
-def test_lead_time_two_weeks():
+def test_lead_time_four_weeks():
     weeks = pd.DataFrame({
-        "wk": range(4),
-        "units": [10, 10, 10, 10],
-        "exclude_week": [False] * 4
+        "wk": range(6),
+        "units": [10, 10, 10, 10, 10, 10],
+        "exclude_week": [False] * 6
     })
 
     out = simulate(
         weeks,
         MODELS[0],
-        lead_time=2,
+        lead_time=4,
         initial_stock=0,
         history=[10] * 4
     )
 
-    # Target covers two weeks of demand
-    assert out.iloc[0]["order_qty"] == 20
+    assert out.iloc[0]["order_qty"] == 40
+    assert (out.iloc[:4]["received"] == 0).all()
+    assert out.iloc[4]["received"] == 40
+    
 
-    # No delivery in weeks 0 or 1
-    assert out.iloc[0]["received"] == 0
-    assert out.iloc[1]["received"] == 0
+def test_excluded_week_does_not_update_history():
+    weeks = pd.DataFrame({
+        "wk": range(3),
+        "units": [10, 0, 10],
+        "exclude_week": [False, True, False]
+    })
 
-    # Order arrives at beginning of week 2
-    assert out.iloc[2]["received"] == 20
+    out = simulate(
+        weeks,
+        MODELS[0],
+        lead_time=1,
+        initial_stock=100,
+        history=[10] * 4
+    )
+
+    # The excluded zero must not reduce the MA-4 forecast
+    assert out.iloc[1]["forecast_next"] == 10
 
 
+def test_initial_stock_includes_safety():
+    history = [5, 15] * 7
+
+    without_safety = initial_stock_for_run(
+        history,
+        MODELS[0],
+        lead_time=2,
+        safety_weeks=0
+    )
+
+    with_safety = initial_stock_for_run(
+        history,
+        MODELS[0],
+        lead_time=2,
+        safety_weeks=2
+    )
+
+    assert with_safety > without_safety
+
+
+
+def test_test_initial_stock_uses_pretest_history():
+    weeks = pd.date_range(
+        "2026-01-05",
+        periods=12,
+        freq="W-MON"
+    )
+
+    series = pd.DataFrame({
+        "wk": weeks,
+        "units": [5] * 4 + [20] * 4 + [10] * 4,
+        "exclude_week": [False] * 12,
+        "split": (
+            ["train"] * 4
+            + ["calib"] * 4
+            + ["test"] * 4
+        )
+    })
+
+    calibrated = pd.DataFrame({
+        "model": [MODELS[0]],
+        "safety_multiplier": [0.0],
+        "initial_stock": [999]
+    })
+
+    # Default: last 13 eligible observations,
+    # fixed initial safety multiplier of 1.0.
+    
+    summary, _ = evaluate_test(
+        series,
+        calibrated,
+        lead_time=1,
+        initial_lookback=4,
+        initial_safety_multiplier=0.0
+    )
+
+
+    assert summary.iloc[0]["initial_stock"] == 20
+
+    # Alternative: last four pre-test observations,
+    # without initial safety stock.
+    summary_recent, _ = evaluate_test(
+        series,
+        calibrated,
+        lead_time=1,
+        initial_lookback=4,
+        initial_safety_multiplier=0.0
+    )
+
+    assert summary_recent.iloc[0]["initial_stock"] == 20
+
+    # Neither calculation uses the old calibration
+    # initial inventory of 999.
+    assert summary.iloc[0]["initial_stock"] != 999
+
+def test_family_shelf_life():
+    assert shelf_life_for_family("MEATS") == 1
+    assert shelf_life_for_family("DAIRY") == 2
+    assert shelf_life_for_family("EGGS") == 3
+    assert shelf_life_for_family("CLEANING") is None
+
+    assert shelf_life_for_family("DAIRY", -1) == 1
+    assert shelf_life_for_family("DAIRY", +1) == 3
+
+
+def test_one_week_spoilage():
+    weeks = pd.DataFrame({
+        "wk": [0],
+        "units": [2],
+        "exclude_week": [False]
+    })
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        lead_time=1,
+        initial_stock=10,
+        history=[2] * 4,
+        family="MEATS"
+    )
+
+    assert out.iloc[0]["fulfilled"] == 2
+    assert out.iloc[0]["spoiled_units"] == 8
+    assert out.iloc[0]["ending_stock"] == 0
+
+
+def test_dairy_two_week_shelf_life():
+    weeks = pd.DataFrame({
+        "wk": range(2),
+        "units": [2, 3],
+        "exclude_week": [False, False]
+    })
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        lead_time=1,
+        initial_stock=10,
+        history=[0] * 4,
+        family="DAIRY"
+    )
+
+    # First week: stock remains usable.
+    assert out.iloc[0]["spoiled_units"] == 0
+    assert out.iloc[0]["ending_stock"] == 8
+
+    # Second week: 3 sold, 5 expire.
+    assert out.iloc[1]["fulfilled"] == 3
+    assert out.iloc[1]["spoiled_units"] == 5
+    assert out.iloc[1]["ending_stock"] == 0
+
+
+def test_nonperishable_has_no_spoilage():
+    weeks = pd.DataFrame({
+        "wk": range(3),
+        "units": [0, 0, 0],
+        "exclude_week": [False] * 3
+    })
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        initial_stock=10,
+        history=[0] * 4,
+        family="CLEANING"
+    )
+
+    assert out["spoiled_units"].sum() == 0
+    assert out.iloc[-1]["ending_stock"] == 10
+
+
+def test_normal_zero_updates_forecast_history():
+    weeks = pd.DataFrame({
+        "wk": [0],
+        "units": [0],
+        "exclude_week": [False]
+    })
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        initial_stock=10,
+        history=[10] * 4
+    )
+
+    # MA-4 uses [10, 10, 10, 0].
+    assert out.iloc[0]["forecast_next"] == 7.5
+
+
+def test_excluded_zero_still_causes_spoilage():
+    weeks = pd.DataFrame({
+        "wk": [0],
+        "units": [0],
+        "exclude_week": [True]
+    })
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        initial_stock=10,
+        history=[10] * 4,
+        family="MEATS"
+    )
+
+    # Physical inventory still ages and expires.
+    assert out.iloc[0]["spoiled_units"] == 10
+
+    # Excluded observation does not affect forecasts.
+    assert out.iloc[0]["forecast_next"] == 10
+
+    # Excluded observation is not scored.
+    assert score(out)["scored_weeks"] == 0
+
+
+
+def test_common_initial_stock():
+    history = [5, 15] * 7
+
+    init = common_initial_stock(
+        history=history,
+        lead_time=2,
+        lookback=13,
+        initial_safety_multiplier=1.0
+    )
+
+    recent = np.asarray(history[-13:], dtype=float)
+
+    expected = math.ceil(
+        recent.mean() * 2
+        + recent.std(ddof=1) * math.sqrt(2)
+    )
+
+    assert init == expected
+
+
+def test_common_initial_stock_independent_of_model():
+    history = [10] * 13
+
+    init = common_initial_stock(
+        history=history,
+        lead_time=2
+    )
+
+    assert init == 20
+
+    # One common initial inventory can be used
+    # for every forecasting model.
+    for model in MODELS:
+        out = simulate(
+            pd.DataFrame({
+                "wk": [0],
+                "units": [0],
+                "exclude_week": [False]
+            }),
+            model,
+            lead_time=2,
+            initial_stock=init,
+            history=history
+        )
+
+        assert out.iloc[0]["starting_stock"] == 20
+
+
+def test_average_stock_calculation():
+    weeks = pd.DataFrame({
+        "wk": [0],
+        "units": [4],
+        "exclude_week": [False]
+    })
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        initial_stock=10,
+        history=[4] * 4,
+        family="CLEANING"
+    )
+
+    # Beginning stock: 10
+    # Ending stock: 6
+    # Average: (10 + 6) / 2 = 8
+    assert out.iloc[0]["available_stock"] == 10
+    assert out.iloc[0]["ending_stock"] == 6
+    assert out.iloc[0]["average_week_stock"] == 8
+
+    metrics = score(out)
+
+    assert metrics["average_stock"] == 8
+
+
+def test_calibration_common_initial_stock():
+    weeks = pd.date_range(
+        "2026-01-05",
+        periods=20,
+        freq="W-MON"
+    )
+
+    series = pd.DataFrame({
+        "wk": weeks,
+        "units": [10] * 20,
+        "exclude_week": [False] * 20,
+        "split": ["train"] * 15 + ["calib"] * 5
+    })
+
+    summary, traces = evaluate_calibration(
+        series,
+        lead_time=2,
+        safety_grid=(0, 1),
+        family="CLEANING"
+    )
+
+    # Every model starts with 20 units.
+    assert summary["initial_stock"].nunique() == 1
+    assert summary["initial_stock"].iloc[0] == 20
+
+    # All three benchmark models are evaluated.
+    assert set(summary["model"]) == set(MODELS)
+    assert len(traces) == len(MODELS)
