@@ -1,0 +1,153 @@
+family,lead_time,method,status,winners,n,small_group
+AUTOMOTIVE,1,aggregate,feasible,Croston,62,False
+AUTOMOTIVE,2,aggregate,feasible,Croston,62,False
+AUTOMOTIVE,3,aggregate,feasible,MA-4,62,False
+AUTOMOTIVE,4,aggregate,no_feasible_model,,62,False
+BEAUTY,1,aggregate,feasible,Seasonal Naive,13,True
+BEAUTY,2,aggregate,no_feasible_model,,13,True
+BEAUTY,3,aggregate,no_feasible_model,,13,True
+BEAUTY,4,aggregate,no_feasible_model,,13,True
+BREAD/BAKERY,1,aggregate,feasible,Croston,81,False
+BREAD/BAKERY,2,aggregate,no_feasible_model,,81,False
+BREAD/BAKERY,3,aggregate,no_feasible_model,,81,False
+BREAD/BAKERY,4,aggregate,no_feasible_model,,81,False
+CLEANING,1,aggregate,no_feasible_model,,539,False
+CLEANING,2,aggregate,no_feasible_model,,539,False
+CLEANING,3,aggregate,no_feasible_model,,539,False
+CLEANING,4,aggregate,no_feasible_model,,539,False
+DAIRY,1,aggregate,feasible,MA-4,136,False
+DAIRY,2,aggregate,no_feasible_model,,136,False
+DAIRY,3,aggregate,no_feasible_model,,136,False
+DAIRY,4,aggregate,no_feasible_model,,136,False
+DELI,1,aggregate,feasible,Croston,58,False
+DELI,2,aggregate,no_feasible_model,,58,False
+DELI,3,aggregate,no_feasible_model,,58,False
+DELI,4,aggregate,no_feasible_model,,58,False
+EGGS,1,aggregate,no_feasible_model,,28,True
+EGGS,2,aggregate,no_feasible_model,,28,True
+EGGS,3,aggregate,no_feasible_model,,28,True
+EGGS,4,aggregate,no_feasible_model,,28,True
+FROZEN FOODS,1,aggregate,feasible,MA-4,110,False
+FROZEN FOODS,2,aggregate,feasible,MA-4,110,False
+FROZEN FOODS,3,aggregate,feasible,MA-4,110,False
+FROZEN FOODS,4,aggregate,feasible,MA-4,110,False
+GROCERY I,1,aggregate,no_feasible_model,,1196,False
+GROCERY I,2,aggregate,no_feasible_model,,1196,False
+GROCERY I,3,aggregate,no_feasible_model,,1196,False
+GROCERY I,4,aggregate,no_feasible_model,,1196,False
+GROCERY II,1,aggregate,no_feasible_model,,17,True
+GROCERY II,2,aggregate,no_feasible_model,,17,True
+GROCERY II,3,aggregate,no_feasible_model,,17,True
+GROCERY II,4,aggregate,no_feasible_model,,17,True
+HARDWARE,1,aggregate,feasible,MA-4,30,False
+HARDWARE,2,aggregate,no_feasible_model,,30,False
+HARDWARE,3,aggregate,no_feasible_model,,30,False
+HARDWARE,4,aggregate,no_feasible_model,,30,False
+LAWN AND GARDEN,1,aggregate,feasible,MA-4,28,True
+LAWN AND GARDEN,2,aggregate,feasible,MA-4,28,True
+LAWN AND GARDEN,3,aggregate,feasible,Seasonal Naive,28,True
+LAWN AND GARDEN,4,aggregate,feasible,Seasonal Naive,28,True
+LINGERIE,1,aggregate,no_feasible_model,,114,False
+LINGERIE,2,aggregate,no_feasible_model,,114,False
+LINGERIE,3,aggregate,no_feasible_model,,114,False
+LINGERIE,4,aggregate,no_feasible_model,,114,False
+"LIQUOR,WINE,BEER",1,aggregate,feasible,MA-4,174,False
+"LIQUOR,WINE,BEER",2,aggregate,feasible,MA-4,174,False
+"LIQUOR,WINE,BEER",3,aggregate,no_feasible_model,,174,False
+"LIQUOR,WINE,BEER",4,aggregate,no_feasible_model,,174,False
+MEATS,1,aggregate,feasible,MA-4,66,False
+MEATS,2,aggregate,no_feasible_model,,66,False
+MEATS,3,aggregate,no_feasible_model,,66,False
+MEATS,4,aggregate,no_feasible_model,,66,False
+PERSONAL CARE,1,aggregate,feasible,MA-4,184,False
+PERSONAL CARE,2,aggregate,no_feasible_model,,184,False
+PERSONAL CARE,3,aggregate,no_feasible_model,,184,False
+PERSONAL CARE,4,aggregate,no_feasible_model,,184,False
+POULTRY,1,aggregate,feasible,MA-4,80,False
+POULTRY,2,aggregate,no_feasible_model,,80,False
+POULTRY,3,aggregate,no_feasible_model,,80,False
+POULTRY,4,aggregate,no_feasible_model,,80,False
+PREPARED FOODS,1,aggregate,feasible,Croston,12,True
+PREPARED FOODS,2,aggregate,no_feasible_model,,12,True
+PREPARED FOODS,3,aggregate,no_feasible_model,,12,True
+PREPARED FOODS,4,aggregate,no_feasible_model,,12,True
+SEAFOOD,1,aggregate,feasible,Croston,11,True
+SEAFOOD,2,aggregate,no_feasible_model,,11,True
+SEAFOOD,3,aggregate,no_feasible_model,,11,True
+SEAFOOD,4,aggregate,no_feasible_model,,11,True
+AUTOMOTIVE,1,individual,feasible,Croston,62,False
+AUTOMOTIVE,2,individual,feasible,Seasonal Naive,62,False
+AUTOMOTIVE,3,individual,feasible,Croston,62,False
+AUTOMOTIVE,4,individual,feasible,Seasonal Naive,62,False
+BEAUTY,1,individual,feasible,Croston,13,True
+BEAUTY,2,individual,feasible,Seasonal Naive,13,True
+BEAUTY,3,individual,feasible,Croston,13,True
+BEAUTY,4,individual,feasible,Croston | Seasonal Naive,13,True
+BREAD/BAKERY,1,individual,feasible,MA-4,81,False
+BREAD/BAKERY,2,individual,feasible,MA-4 | Seasonal Naive,81,False
+BREAD/BAKERY,3,individual,feasible,MA-4 | Croston,81,False
+BREAD/BAKERY,4,individual,no_feasible_model,,81,False
+CLEANING,1,individual,feasible,MA-4,539,False
+CLEANING,2,individual,feasible,Croston,539,False
+CLEANING,3,individual,feasible,Seasonal Naive,539,False
+CLEANING,4,individual,feasible,Seasonal Naive,539,False
+DAIRY,1,individual,feasible,MA-4,136,False
+DAIRY,2,individual,feasible,Croston,136,False
+DAIRY,3,individual,feasible,Seasonal Naive,136,False
+DAIRY,4,individual,feasible,Seasonal Naive,136,False
+DELI,1,individual,feasible,Croston,58,False
+DELI,2,individual,no_feasible_model,,58,False
+DELI,3,individual,no_feasible_model,,58,False
+DELI,4,individual,no_feasible_model,,58,False
+EGGS,1,individual,feasible,Croston,28,True
+EGGS,2,individual,feasible,Croston,28,True
+EGGS,3,individual,feasible,Croston,28,True
+EGGS,4,individual,feasible,Croston,28,True
+FROZEN FOODS,1,individual,feasible,MA-4,110,False
+FROZEN FOODS,2,individual,feasible,MA-4,110,False
+FROZEN FOODS,3,individual,feasible,MA-4,110,False
+FROZEN FOODS,4,individual,feasible,MA-4,110,False
+GROCERY I,1,individual,feasible,MA-4,1196,False
+GROCERY I,2,individual,feasible,Seasonal Naive,1196,False
+GROCERY I,3,individual,feasible,Seasonal Naive,1196,False
+GROCERY I,4,individual,feasible,Seasonal Naive,1196,False
+GROCERY II,1,individual,feasible,MA-4,17,True
+GROCERY II,2,individual,feasible,Seasonal Naive,17,True
+GROCERY II,3,individual,feasible,Seasonal Naive,17,True
+GROCERY II,4,individual,feasible,Croston,17,True
+HARDWARE,1,individual,feasible,Croston,30,False
+HARDWARE,2,individual,feasible,Seasonal Naive,30,False
+HARDWARE,3,individual,feasible,Seasonal Naive,30,False
+HARDWARE,4,individual,feasible,Seasonal Naive,30,False
+LAWN AND GARDEN,1,individual,feasible,MA-4,28,True
+LAWN AND GARDEN,2,individual,feasible,Seasonal Naive,28,True
+LAWN AND GARDEN,3,individual,feasible,Seasonal Naive,28,True
+LAWN AND GARDEN,4,individual,feasible,Seasonal Naive,28,True
+LINGERIE,1,individual,feasible,Croston,114,False
+LINGERIE,2,individual,feasible,Croston,114,False
+LINGERIE,3,individual,feasible,Croston,114,False
+LINGERIE,4,individual,feasible,Croston,114,False
+"LIQUOR,WINE,BEER",1,individual,feasible,Seasonal Naive,174,False
+"LIQUOR,WINE,BEER",2,individual,feasible,Seasonal Naive,174,False
+"LIQUOR,WINE,BEER",3,individual,feasible,Seasonal Naive,174,False
+"LIQUOR,WINE,BEER",4,individual,feasible,Seasonal Naive,174,False
+MEATS,1,individual,feasible,MA-4,66,False
+MEATS,2,individual,no_feasible_model,,66,False
+MEATS,3,individual,no_feasible_model,,66,False
+MEATS,4,individual,no_feasible_model,,66,False
+PERSONAL CARE,1,individual,feasible,Croston,184,False
+PERSONAL CARE,2,individual,feasible,Croston,184,False
+PERSONAL CARE,3,individual,feasible,Croston | Seasonal Naive,184,False
+PERSONAL CARE,4,individual,feasible,Croston,184,False
+POULTRY,1,individual,feasible,MA-4,80,False
+POULTRY,2,individual,feasible,Seasonal Naive,80,False
+POULTRY,3,individual,feasible,Seasonal Naive,80,False
+POULTRY,4,individual,no_feasible_model,,80,False
+PREPARED FOODS,1,individual,feasible,MA-4,12,True
+PREPARED FOODS,2,individual,no_feasible_model,,12,True
+PREPARED FOODS,3,individual,no_feasible_model,,12,True
+PREPARED FOODS,4,individual,no_feasible_model,,12,True
+SEAFOOD,1,individual,feasible,Croston,11,True
+SEAFOOD,2,individual,no_feasible_model,,11,True
+SEAFOOD,3,individual,no_feasible_model,,11,True
+SEAFOOD,4,individual,no_feasible_model,,11,True

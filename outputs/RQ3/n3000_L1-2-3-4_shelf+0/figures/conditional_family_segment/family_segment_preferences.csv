@@ -1,0 +1,305 @@
+family,segment,lead_time,status,preferred,n_completed,n_evaluable
+AUTOMOTIVE,smooth,1,feasible,SN,2,2
+AUTOMOTIVE,erratic,1,feasible,SN,2,2
+AUTOMOTIVE,intermittent,1,feasible,Croston,43,43
+AUTOMOTIVE,lumpy,1,no_feasible_model,No feasible,15,15
+BEAUTY,smooth,1,feasible,MA-4,3,3
+BEAUTY,erratic,1,feasible,Croston,2,2
+BEAUTY,intermittent,1,feasible,Croston,7,7
+BEAUTY,lumpy,1,undefined_service,Undefined,1,0
+BREAD/BAKERY,smooth,1,feasible,Croston,39,39
+BREAD/BAKERY,erratic,1,no_feasible_model,No feasible,5,5
+BREAD/BAKERY,intermittent,1,no_feasible_model,No feasible,16,16
+BREAD/BAKERY,lumpy,1,feasible,MA-4,21,21
+CLEANING,smooth,1,no_feasible_model,No feasible,167,167
+CLEANING,erratic,1,no_feasible_model,No feasible,120,119
+CLEANING,intermittent,1,no_feasible_model,No feasible,126,124
+CLEANING,lumpy,1,feasible,MA-4,126,125
+DAIRY,smooth,1,feasible,MA-4,69,69
+DAIRY,erratic,1,no_feasible_model,No feasible,11,11
+DAIRY,intermittent,1,feasible,MA-4,41,41
+DAIRY,lumpy,1,feasible,Croston,15,14
+DELI,smooth,1,feasible,MA-4,31,31
+DELI,erratic,1,feasible,Croston,9,9
+DELI,intermittent,1,feasible,Croston,12,12
+DELI,lumpy,1,no_feasible_model,No feasible,6,6
+EGGS,smooth,1,no_feasible_model,No feasible,13,13
+EGGS,erratic,1,no_feasible_model,No feasible,4,4
+EGGS,intermittent,1,no_feasible_model,No feasible,6,6
+EGGS,lumpy,1,feasible,Croston,5,4
+FROZEN FOODS,smooth,1,feasible,Croston,13,13
+FROZEN FOODS,erratic,1,feasible,MA-4,16,16
+FROZEN FOODS,intermittent,1,no_feasible_model,No feasible,12,12
+FROZEN FOODS,lumpy,1,feasible,MA-4,69,69
+GROCERY I,smooth,1,feasible,MA-4,326,324
+GROCERY I,erratic,1,no_feasible_model,No feasible,431,428
+GROCERY I,intermittent,1,no_feasible_model,No feasible,217,214
+GROCERY I,lumpy,1,feasible,MA-4,222,219
+GROCERY II,smooth,1,no_feasible_model,No feasible,3,3
+GROCERY II,erratic,1,feasible,SN,5,5
+GROCERY II,intermittent,1,feasible,Croston,6,6
+GROCERY II,lumpy,1,feasible,MA-4,3,3
+HARDWARE,smooth,1,missing,Missing,0,0
+HARDWARE,erratic,1,missing,Missing,0,0
+HARDWARE,intermittent,1,feasible,MA-4,22,20
+HARDWARE,lumpy,1,feasible,MA-4,8,8
+LAWN AND GARDEN,smooth,1,missing,Missing,0,0
+LAWN AND GARDEN,erratic,1,feasible,MA-4,2,2
+LAWN AND GARDEN,intermittent,1,feasible,MA-4,19,19
+LAWN AND GARDEN,lumpy,1,feasible,MA-4,7,7
+LINGERIE,smooth,1,feasible,Croston,2,1
+LINGERIE,erratic,1,no_feasible_model,No feasible,14,13
+LINGERIE,intermittent,1,no_feasible_model,No feasible,42,41
+LINGERIE,lumpy,1,no_feasible_model,No feasible,56,55
+"LIQUOR,WINE,BEER",smooth,1,feasible,Croston,4,4
+"LIQUOR,WINE,BEER",erratic,1,feasible,MA-4,70,70
+"LIQUOR,WINE,BEER",intermittent,1,no_feasible_model,No feasible,24,24
+"LIQUOR,WINE,BEER",lumpy,1,feasible,MA-4,76,73
+MEATS,smooth,1,feasible,SN,15,15
+MEATS,erratic,1,feasible,SN,5,5
+MEATS,intermittent,1,feasible,MA-4,21,21
+MEATS,lumpy,1,feasible,MA-4,25,25
+PERSONAL CARE,smooth,1,no_feasible_model,No feasible,33,33
+PERSONAL CARE,erratic,1,no_feasible_model,No feasible,42,41
+PERSONAL CARE,intermittent,1,no_feasible_model,No feasible,77,73
+PERSONAL CARE,lumpy,1,feasible,Croston,32,32
+POULTRY,smooth,1,feasible,MA-4,18,18
+POULTRY,erratic,1,feasible,SN,2,2
+POULTRY,intermittent,1,no_feasible_model,No feasible,26,26
+POULTRY,lumpy,1,feasible,MA-4,34,32
+PREPARED FOODS,smooth,1,feasible,MA-4,5,5
+PREPARED FOODS,erratic,1,feasible,Croston,1,1
+PREPARED FOODS,intermittent,1,feasible,MA-4,4,3
+PREPARED FOODS,lumpy,1,feasible,MA-4,2,2
+SEAFOOD,smooth,1,feasible,Croston,5,5
+SEAFOOD,erratic,1,feasible,MA-4,1,1
+SEAFOOD,intermittent,1,feasible,MA-4,4,4
+SEAFOOD,lumpy,1,feasible,MA-4,1,1
+AUTOMOTIVE,smooth,2,feasible,SN,2,2
+AUTOMOTIVE,erratic,2,feasible,MA-4,2,2
+AUTOMOTIVE,intermittent,2,feasible,Croston,43,43
+AUTOMOTIVE,lumpy,2,no_feasible_model,No feasible,15,15
+BEAUTY,smooth,2,no_feasible_model,No feasible,3,3
+BEAUTY,erratic,2,feasible,Croston,2,2
+BEAUTY,intermittent,2,feasible,Croston,7,7
+BEAUTY,lumpy,2,undefined_service,Undefined,1,0
+BREAD/BAKERY,smooth,2,no_feasible_model,No feasible,39,39
+BREAD/BAKERY,erratic,2,no_feasible_model,No feasible,5,5
+BREAD/BAKERY,intermittent,2,no_feasible_model,No feasible,16,16
+BREAD/BAKERY,lumpy,2,no_feasible_model,No feasible,21,21
+CLEANING,smooth,2,no_feasible_model,No feasible,167,167
+CLEANING,erratic,2,no_feasible_model,No feasible,120,119
+CLEANING,intermittent,2,no_feasible_model,No feasible,126,124
+CLEANING,lumpy,2,no_feasible_model,No feasible,126,125
+DAIRY,smooth,2,no_feasible_model,No feasible,69,69
+DAIRY,erratic,2,no_feasible_model,No feasible,11,11
+DAIRY,intermittent,2,no_feasible_model,No feasible,41,41
+DAIRY,lumpy,2,feasible,MA-4,15,14
+DELI,smooth,2,no_feasible_model,No feasible,31,31
+DELI,erratic,2,no_feasible_model,No feasible,9,9
+DELI,intermittent,2,no_feasible_model,No feasible,12,12
+DELI,lumpy,2,no_feasible_model,No feasible,6,6
+EGGS,smooth,2,no_feasible_model,No feasible,13,13
+EGGS,erratic,2,no_feasible_model,No feasible,4,4
+EGGS,intermittent,2,no_feasible_model,No feasible,6,6
+EGGS,lumpy,2,feasible,MA-4,5,4
+FROZEN FOODS,smooth,2,feasible,Croston,13,13
+FROZEN FOODS,erratic,2,feasible,MA-4,16,16
+FROZEN FOODS,intermittent,2,no_feasible_model,No feasible,12,12
+FROZEN FOODS,lumpy,2,feasible,MA-4,69,69
+GROCERY I,smooth,2,no_feasible_model,No feasible,326,324
+GROCERY I,erratic,2,no_feasible_model,No feasible,431,428
+GROCERY I,intermittent,2,no_feasible_model,No feasible,217,214
+GROCERY I,lumpy,2,no_feasible_model,No feasible,222,219
+GROCERY II,smooth,2,no_feasible_model,No feasible,3,3
+GROCERY II,erratic,2,feasible,SN,5,5
+GROCERY II,intermittent,2,no_feasible_model,No feasible,6,6
+GROCERY II,lumpy,2,feasible,MA-4,3,3
+HARDWARE,smooth,2,missing,Missing,0,0
+HARDWARE,erratic,2,missing,Missing,0,0
+HARDWARE,intermittent,2,no_feasible_model,No feasible,22,20
+HARDWARE,lumpy,2,feasible,SN,8,8
+LAWN AND GARDEN,smooth,2,missing,Missing,0,0
+LAWN AND GARDEN,erratic,2,feasible,Croston,2,2
+LAWN AND GARDEN,intermittent,2,feasible,SN,19,19
+LAWN AND GARDEN,lumpy,2,feasible,SN,7,7
+LINGERIE,smooth,2,feasible,MA-4,2,1
+LINGERIE,erratic,2,no_feasible_model,No feasible,14,13
+LINGERIE,intermittent,2,no_feasible_model,No feasible,42,41
+LINGERIE,lumpy,2,no_feasible_model,No feasible,56,55
+"LIQUOR,WINE,BEER",smooth,2,feasible,Croston,4,4
+"LIQUOR,WINE,BEER",erratic,2,no_feasible_model,No feasible,70,70
+"LIQUOR,WINE,BEER",intermittent,2,no_feasible_model,No feasible,24,24
+"LIQUOR,WINE,BEER",lumpy,2,no_feasible_model,No feasible,76,73
+MEATS,smooth,2,no_feasible_model,No feasible,15,15
+MEATS,erratic,2,no_feasible_model,No feasible,5,5
+MEATS,intermittent,2,no_feasible_model,No feasible,21,21
+MEATS,lumpy,2,no_feasible_model,No feasible,25,25
+PERSONAL CARE,smooth,2,no_feasible_model,No feasible,33,33
+PERSONAL CARE,erratic,2,no_feasible_model,No feasible,42,41
+PERSONAL CARE,intermittent,2,no_feasible_model,No feasible,77,73
+PERSONAL CARE,lumpy,2,feasible,Croston,32,32
+POULTRY,smooth,2,no_feasible_model,No feasible,18,18
+POULTRY,erratic,2,no_feasible_model,No feasible,2,2
+POULTRY,intermittent,2,no_feasible_model,No feasible,26,26
+POULTRY,lumpy,2,no_feasible_model,No feasible,34,32
+PREPARED FOODS,smooth,2,no_feasible_model,No feasible,5,5
+PREPARED FOODS,erratic,2,no_feasible_model,No feasible,1,1
+PREPARED FOODS,intermittent,2,no_feasible_model,No feasible,4,3
+PREPARED FOODS,lumpy,2,no_feasible_model,No feasible,2,2
+SEAFOOD,smooth,2,no_feasible_model,No feasible,5,5
+SEAFOOD,erratic,2,no_feasible_model,No feasible,1,1
+SEAFOOD,intermittent,2,no_feasible_model,No feasible,4,4
+SEAFOOD,lumpy,2,no_feasible_model,No feasible,1,1
+AUTOMOTIVE,smooth,3,feasible,SN,2,2
+AUTOMOTIVE,erratic,3,feasible,SN,2,2
+AUTOMOTIVE,intermittent,3,feasible,MA-4,43,43
+AUTOMOTIVE,lumpy,3,no_feasible_model,No feasible,15,15
+BEAUTY,smooth,3,no_feasible_model,No feasible,3,3
+BEAUTY,erratic,3,feasible,MA-4,2,2
+BEAUTY,intermittent,3,feasible,Croston,7,7
+BEAUTY,lumpy,3,undefined_service,Undefined,1,0
+BREAD/BAKERY,smooth,3,no_feasible_model,No feasible,39,39
+BREAD/BAKERY,erratic,3,no_feasible_model,No feasible,5,5
+BREAD/BAKERY,intermittent,3,no_feasible_model,No feasible,16,16
+BREAD/BAKERY,lumpy,3,no_feasible_model,No feasible,21,21
+CLEANING,smooth,3,no_feasible_model,No feasible,167,167
+CLEANING,erratic,3,no_feasible_model,No feasible,120,119
+CLEANING,intermittent,3,no_feasible_model,No feasible,126,124
+CLEANING,lumpy,3,no_feasible_model,No feasible,126,125
+DAIRY,smooth,3,no_feasible_model,No feasible,69,69
+DAIRY,erratic,3,no_feasible_model,No feasible,11,11
+DAIRY,intermittent,3,no_feasible_model,No feasible,41,41
+DAIRY,lumpy,3,no_feasible_model,No feasible,15,14
+DELI,smooth,3,no_feasible_model,No feasible,31,31
+DELI,erratic,3,no_feasible_model,No feasible,9,9
+DELI,intermittent,3,no_feasible_model,No feasible,12,12
+DELI,lumpy,3,no_feasible_model,No feasible,6,6
+EGGS,smooth,3,no_feasible_model,No feasible,13,13
+EGGS,erratic,3,no_feasible_model,No feasible,4,4
+EGGS,intermittent,3,no_feasible_model,No feasible,6,6
+EGGS,lumpy,3,feasible,Croston,5,4
+FROZEN FOODS,smooth,3,no_feasible_model,No feasible,13,13
+FROZEN FOODS,erratic,3,feasible,MA-4,16,16
+FROZEN FOODS,intermittent,3,no_feasible_model,No feasible,12,12
+FROZEN FOODS,lumpy,3,feasible,MA-4,69,69
+GROCERY I,smooth,3,no_feasible_model,No feasible,326,324
+GROCERY I,erratic,3,no_feasible_model,No feasible,431,428
+GROCERY I,intermittent,3,no_feasible_model,No feasible,217,214
+GROCERY I,lumpy,3,no_feasible_model,No feasible,222,219
+GROCERY II,smooth,3,no_feasible_model,No feasible,3,3
+GROCERY II,erratic,3,feasible,SN,5,5
+GROCERY II,intermittent,3,no_feasible_model,No feasible,6,6
+GROCERY II,lumpy,3,feasible,MA-4,3,3
+HARDWARE,smooth,3,missing,Missing,0,0
+HARDWARE,erratic,3,missing,Missing,0,0
+HARDWARE,intermittent,3,no_feasible_model,No feasible,22,20
+HARDWARE,lumpy,3,feasible,SN,8,8
+LAWN AND GARDEN,smooth,3,missing,Missing,0,0
+LAWN AND GARDEN,erratic,3,feasible,Croston,2,2
+LAWN AND GARDEN,intermittent,3,feasible,SN,19,19
+LAWN AND GARDEN,lumpy,3,feasible,SN,7,7
+LINGERIE,smooth,3,feasible,MA-4,2,1
+LINGERIE,erratic,3,no_feasible_model,No feasible,14,13
+LINGERIE,intermittent,3,no_feasible_model,No feasible,42,41
+LINGERIE,lumpy,3,no_feasible_model,No feasible,56,55
+"LIQUOR,WINE,BEER",smooth,3,feasible,Croston,4,4
+"LIQUOR,WINE,BEER",erratic,3,no_feasible_model,No feasible,70,70
+"LIQUOR,WINE,BEER",intermittent,3,no_feasible_model,No feasible,24,24
+"LIQUOR,WINE,BEER",lumpy,3,no_feasible_model,No feasible,76,73
+MEATS,smooth,3,no_feasible_model,No feasible,15,15
+MEATS,erratic,3,no_feasible_model,No feasible,5,5
+MEATS,intermittent,3,no_feasible_model,No feasible,21,21
+MEATS,lumpy,3,no_feasible_model,No feasible,25,25
+PERSONAL CARE,smooth,3,no_feasible_model,No feasible,33,33
+PERSONAL CARE,erratic,3,no_feasible_model,No feasible,42,41
+PERSONAL CARE,intermittent,3,no_feasible_model,No feasible,77,73
+PERSONAL CARE,lumpy,3,feasible,Croston,32,32
+POULTRY,smooth,3,no_feasible_model,No feasible,18,18
+POULTRY,erratic,3,no_feasible_model,No feasible,2,2
+POULTRY,intermittent,3,no_feasible_model,No feasible,26,26
+POULTRY,lumpy,3,no_feasible_model,No feasible,34,32
+PREPARED FOODS,smooth,3,no_feasible_model,No feasible,5,5
+PREPARED FOODS,erratic,3,no_feasible_model,No feasible,1,1
+PREPARED FOODS,intermittent,3,no_feasible_model,No feasible,4,3
+PREPARED FOODS,lumpy,3,no_feasible_model,No feasible,2,2
+SEAFOOD,smooth,3,no_feasible_model,No feasible,5,5
+SEAFOOD,erratic,3,no_feasible_model,No feasible,1,1
+SEAFOOD,intermittent,3,no_feasible_model,No feasible,4,4
+SEAFOOD,lumpy,3,no_feasible_model,No feasible,1,1
+AUTOMOTIVE,smooth,4,feasible,SN,2,2
+AUTOMOTIVE,erratic,4,feasible,SN,2,2
+AUTOMOTIVE,intermittent,4,no_feasible_model,No feasible,43,43
+AUTOMOTIVE,lumpy,4,no_feasible_model,No feasible,15,15
+BEAUTY,smooth,4,no_feasible_model,No feasible,3,3
+BEAUTY,erratic,4,feasible,MA-4,2,2
+BEAUTY,intermittent,4,feasible,Croston,7,7
+BEAUTY,lumpy,4,undefined_service,Undefined,1,0
+BREAD/BAKERY,smooth,4,no_feasible_model,No feasible,39,39
+BREAD/BAKERY,erratic,4,no_feasible_model,No feasible,5,5
+BREAD/BAKERY,intermittent,4,no_feasible_model,No feasible,16,16
+BREAD/BAKERY,lumpy,4,no_feasible_model,No feasible,21,21
+CLEANING,smooth,4,no_feasible_model,No feasible,167,167
+CLEANING,erratic,4,no_feasible_model,No feasible,120,119
+CLEANING,intermittent,4,no_feasible_model,No feasible,126,124
+CLEANING,lumpy,4,no_feasible_model,No feasible,126,125
+DAIRY,smooth,4,no_feasible_model,No feasible,69,69
+DAIRY,erratic,4,no_feasible_model,No feasible,11,11
+DAIRY,intermittent,4,no_feasible_model,No feasible,41,41
+DAIRY,lumpy,4,no_feasible_model,No feasible,15,14
+DELI,smooth,4,no_feasible_model,No feasible,31,31
+DELI,erratic,4,no_feasible_model,No feasible,9,9
+DELI,intermittent,4,no_feasible_model,No feasible,12,12
+DELI,lumpy,4,no_feasible_model,No feasible,6,6
+EGGS,smooth,4,no_feasible_model,No feasible,13,13
+EGGS,erratic,4,no_feasible_model,No feasible,4,4
+EGGS,intermittent,4,no_feasible_model,No feasible,6,6
+EGGS,lumpy,4,feasible,Croston,5,4
+FROZEN FOODS,smooth,4,feasible,Croston,13,13
+FROZEN FOODS,erratic,4,feasible,MA-4,16,16
+FROZEN FOODS,intermittent,4,no_feasible_model,No feasible,12,12
+FROZEN FOODS,lumpy,4,feasible,MA-4,69,69
+GROCERY I,smooth,4,no_feasible_model,No feasible,326,324
+GROCERY I,erratic,4,no_feasible_model,No feasible,431,428
+GROCERY I,intermittent,4,no_feasible_model,No feasible,217,214
+GROCERY I,lumpy,4,no_feasible_model,No feasible,222,219
+GROCERY II,smooth,4,no_feasible_model,No feasible,3,3
+GROCERY II,erratic,4,feasible,SN,5,5
+GROCERY II,intermittent,4,no_feasible_model,No feasible,6,6
+GROCERY II,lumpy,4,feasible,MA-4,3,3
+HARDWARE,smooth,4,missing,Missing,0,0
+HARDWARE,erratic,4,missing,Missing,0,0
+HARDWARE,intermittent,4,no_feasible_model,No feasible,22,20
+HARDWARE,lumpy,4,feasible,SN,8,8
+LAWN AND GARDEN,smooth,4,missing,Missing,0,0
+LAWN AND GARDEN,erratic,4,feasible,SN,2,2
+LAWN AND GARDEN,intermittent,4,no_feasible_model,No feasible,19,19
+LAWN AND GARDEN,lumpy,4,feasible,SN,7,7
+LINGERIE,smooth,4,feasible,SN,2,1
+LINGERIE,erratic,4,no_feasible_model,No feasible,14,13
+LINGERIE,intermittent,4,no_feasible_model,No feasible,42,41
+LINGERIE,lumpy,4,no_feasible_model,No feasible,56,55
+"LIQUOR,WINE,BEER",smooth,4,feasible,MA-4,4,4
+"LIQUOR,WINE,BEER",erratic,4,no_feasible_model,No feasible,70,70
+"LIQUOR,WINE,BEER",intermittent,4,no_feasible_model,No feasible,24,24
+"LIQUOR,WINE,BEER",lumpy,4,no_feasible_model,No feasible,76,73
+MEATS,smooth,4,no_feasible_model,No feasible,15,15
+MEATS,erratic,4,no_feasible_model,No feasible,5,5
+MEATS,intermittent,4,no_feasible_model,No feasible,21,21
+MEATS,lumpy,4,no_feasible_model,No feasible,25,25
+PERSONAL CARE,smooth,4,no_feasible_model,No feasible,33,33
+PERSONAL CARE,erratic,4,no_feasible_model,No feasible,42,41
+PERSONAL CARE,intermittent,4,no_feasible_model,No feasible,77,73
+PERSONAL CARE,lumpy,4,feasible,Croston,32,32
+POULTRY,smooth,4,no_feasible_model,No feasible,18,18
+POULTRY,erratic,4,no_feasible_model,No feasible,2,2
+POULTRY,intermittent,4,no_feasible_model,No feasible,26,26
+POULTRY,lumpy,4,no_feasible_model,No feasible,34,32
+PREPARED FOODS,smooth,4,no_feasible_model,No feasible,5,5
+PREPARED FOODS,erratic,4,no_feasible_model,No feasible,1,1
+PREPARED FOODS,intermittent,4,no_feasible_model,No feasible,4,3
+PREPARED FOODS,lumpy,4,no_feasible_model,No feasible,2,2
+SEAFOOD,smooth,4,no_feasible_model,No feasible,5,5
+SEAFOOD,erratic,4,no_feasible_model,No feasible,1,1
+SEAFOOD,intermittent,4,no_feasible_model,No feasible,4,4
+SEAFOOD,lumpy,4,no_feasible_model,No feasible,1,1

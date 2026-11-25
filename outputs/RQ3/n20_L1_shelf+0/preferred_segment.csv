@@ -1,0 +1,5 @@
+segment,lead_time,status,selected_models,tie
+erratic,1,feasible,Moving Average (4-week),False
+intermittent,1,no_feasible_model,Moving Average (4-week),False
+lumpy,1,no_feasible_model,Moving Average (4-week),False
+smooth,1,feasible,Moving Average (4-week),False

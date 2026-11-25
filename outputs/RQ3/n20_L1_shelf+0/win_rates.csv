@@ -1,0 +1,13 @@
+segment,lead_time,model,win_share,cases,no_feasible_share,undefined_share
+erratic,1,Moving Average (4-week),0.6,5,0.2,0.0
+erratic,1,Seasonal Naive (52-week),0.2,5,0.2,0.0
+erratic,1,Croston (alpha=0.1),0.0,5,0.2,0.0
+intermittent,1,Moving Average (4-week),0.25,4,0.0,0.0
+intermittent,1,Seasonal Naive (52-week),0.5,4,0.0,0.0
+intermittent,1,Croston (alpha=0.1),0.25,4,0.0,0.0
+lumpy,1,Moving Average (4-week),0.4,5,0.4,0.0
+lumpy,1,Seasonal Naive (52-week),0.0,5,0.4,0.0
+lumpy,1,Croston (alpha=0.1),0.2,5,0.4,0.0
+smooth,1,Moving Average (4-week),0.2,5,0.0,0.0
+smooth,1,Seasonal Naive (52-week),0.2,5,0.0,0.0
+smooth,1,Croston (alpha=0.1),0.6,5,0.0,0.0

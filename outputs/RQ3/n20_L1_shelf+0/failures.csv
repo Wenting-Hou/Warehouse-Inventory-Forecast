@@ -1,0 +1,2 @@
+store_nbr,item_nbr,segment,family,lead_time,shelf_adjustment,error
+23,525887,intermittent,GROCERY I,1,0,ValueError('No scored test weeks')

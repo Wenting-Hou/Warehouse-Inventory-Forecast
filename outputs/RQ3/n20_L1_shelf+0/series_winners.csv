@@ -1,0 +1,20 @@
+store_nbr,item_nbr,segment,family,lead_time,status,selected_models,tie
+7,765520,smooth,GROCERY I,1,feasible,Moving Average (4-week),False
+7,1104650,lumpy,CLEANING,1,no_feasible_model,Croston (alpha=0.1),False
+7,1346636,intermittent,CLEANING,1,feasible,Croston (alpha=0.1),False
+8,1040348,erratic,GROCERY I,1,feasible,Moving Average (4-week),False
+16,168931,smooth,CLEANING,1,feasible,Croston (alpha=0.1),False
+19,158956,erratic,CLEANING,1,no_feasible_model,Moving Average (4-week),False
+23,428394,lumpy,GROCERY I,1,feasible,Croston (alpha=0.1),False
+23,567579,smooth,GROCERY I,1,feasible,Croston (alpha=0.1),False
+26,570922,erratic,CLEANING,1,feasible,Moving Average (4-week),False
+26,750856,lumpy,GROCERY I,1,no_feasible_model,Moving Average (4-week),False
+26,838842,intermittent,GROCERY I,1,feasible,Moving Average (4-week),False
+27,1246495,intermittent,GROCERY I,1,feasible,Seasonal Naive (52-week),False
+28,637016,lumpy,GROCERY I,1,feasible,Moving Average (4-week),False
+28,1009998,smooth,CLEANING,1,feasible,Seasonal Naive (52-week),False
+28,1102268,erratic,PERSONAL CARE,1,feasible,Moving Average (4-week),False
+37,849139,intermittent,DAIRY,1,feasible,Seasonal Naive (52-week),False
+39,788708,lumpy,FROZEN FOODS,1,feasible,Moving Average (4-week),False
+39,940638,erratic,CLEANING,1,feasible,Seasonal Naive (52-week),False
+40,1242670,smooth,GROCERY I,1,feasible,Croston (alpha=0.1),False

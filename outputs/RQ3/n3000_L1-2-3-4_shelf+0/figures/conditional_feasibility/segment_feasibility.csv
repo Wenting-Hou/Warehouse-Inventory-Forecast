@@ -1,0 +1,5 @@
+segment,total_scenarios,feasible_scenarios,feasibility_pct
+smooth,2992,1958,65.44117647058823
+intermittent,2900,1900,65.51724137931035
+lumpy,2896,2068,71.40883977900553
+erratic,2968,2219,74.76415094339622

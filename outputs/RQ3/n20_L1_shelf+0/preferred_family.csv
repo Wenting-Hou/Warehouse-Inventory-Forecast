@@ -1,0 +1,6 @@
+family,lead_time,status,selected_models,tie
+CLEANING,1,feasible,Croston (alpha=0.1),False
+DAIRY,1,feasible,Seasonal Naive (52-week),False
+FROZEN FOODS,1,feasible,Moving Average (4-week),False
+GROCERY I,1,feasible,Moving Average (4-week),False
+PERSONAL CARE,1,feasible,Moving Average (4-week),False

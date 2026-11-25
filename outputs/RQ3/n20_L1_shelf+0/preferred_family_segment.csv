@@ -1,0 +1,12 @@
+family,segment,lead_time,status,selected_models,tie
+CLEANING,erratic,1,no_feasible_model,Croston (alpha=0.1),False
+CLEANING,intermittent,1,feasible,Croston (alpha=0.1),False
+CLEANING,lumpy,1,no_feasible_model,Croston (alpha=0.1),False
+CLEANING,smooth,1,feasible,Croston (alpha=0.1),False
+DAIRY,intermittent,1,feasible,Seasonal Naive (52-week),False
+FROZEN FOODS,lumpy,1,feasible,Moving Average (4-week),False
+GROCERY I,erratic,1,feasible,Moving Average (4-week),False
+GROCERY I,intermittent,1,feasible,Moving Average (4-week),False
+GROCERY I,lumpy,1,no_feasible_model,Moving Average (4-week),False
+GROCERY I,smooth,1,feasible,Croston (alpha=0.1),False
+PERSONAL CARE,erratic,1,feasible,Moving Average (4-week),False

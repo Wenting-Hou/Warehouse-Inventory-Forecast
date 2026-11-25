@@ -1,0 +1,23 @@
+{
+  "sample_size": 20,
+  "lead_times": [
+    1
+  ],
+  "shelf_adjustment": 0,
+  "target_fill": 0.95,
+  "safety_grid": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4
+  ],
+  "models": [
+    "Moving Average (4-week)",
+    "Seasonal Naive (52-week)",
+    "Croston (alpha=0.1)"
+  ],
+  "seed": 42
+}
