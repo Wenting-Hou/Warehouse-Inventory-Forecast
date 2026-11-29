@@ -12,6 +12,8 @@ from src.rq3_engine import (
     score,
     initial_stock_for_run,
     common_initial_stock,
+    common_initial_inventory,
+    projected_usable_stock,
     shelf_life_for_family,
     evaluate_calibration,
     evaluate_test,
@@ -549,3 +551,555 @@ def test_calibration_common_initial_stock():
     # All three benchmark models are evaluated.
     assert set(summary["model"]) == set(MODELS)
     assert len(traces) == len(MODELS)
+
+@pytest.mark.parametrize("model", MODELS)
+@pytest.mark.parametrize("lead_time", [1, 2, 3, 4])
+@pytest.mark.parametrize("family", [
+    "POULTRY",
+    "DAIRY",
+    "EGGS",
+])
+def test_perishable_constant_demand(
+    model,
+    lead_time,
+    family,
+):
+    """Perfect forecasts should achieve full service
+    without spoilage across all lead times.
+    """
+    history = [100.0] * 104
+
+    weeks = pd.DataFrame({
+        "wk": range(26),
+        "units": [100.0] * 26,
+        "exclude_week": [False] * 26,
+    })
+
+    init, pipeline = common_initial_inventory(
+        history=history,
+        lead_time=lead_time,
+        family=family,
+        lookback=13,
+        initial_safety_multiplier=0.0,
+    )
+
+    out = simulate(
+        weeks,
+        model,
+        lead_time=lead_time,
+        initial_stock=init,
+        initial_pipeline=pipeline,
+        safety_weeks=0.0,
+        history=history,
+        family=family,
+    )
+
+    metrics = score(out)
+
+    assert len(out) == 26
+
+    assert metrics["fill_rate"] == pytest.approx(1.0)
+
+    assert metrics["spoiled_units"] == pytest.approx(0.0)
+
+    assert metrics["lost_units"] == pytest.approx(0.0)
+
+    np.testing.assert_allclose(
+        out["order_qty"],
+        100.0,
+    )
+
+    np.testing.assert_allclose(
+        out["received"].iloc[1:],
+        100.0,
+    )
+
+    np.testing.assert_allclose(
+        out["ending_stock"],
+        0.0,
+    )
+
+    assert (
+        out["replenishment_policy"]
+        == "arrival_week_demand"
+    ).all()
+
+@pytest.mark.parametrize("lead_time", [1, 2, 3, 4])
+@pytest.mark.parametrize("family", [
+    "POULTRY",
+    "DAIRY",
+    "EGGS",
+])
+def test_perishable_initial_inventory(
+    lead_time,
+    family,
+):
+    init, pipeline = common_initial_inventory(
+        history=[100.0] * 13,
+        lead_time=lead_time,
+        family=family,
+        initial_safety_multiplier=0.0,
+    )
+
+    assert init == 100
+
+    assert pipeline == {
+        week: 100.0
+        for week in range(1, lead_time)
+    }
+
+    assert sum(pipeline.values()) == (
+        100 * (lead_time - 1)
+    )
+
+    assert init + sum(pipeline.values()) == (
+        100 * lead_time
+    )
+
+@pytest.mark.parametrize("lead_time", [1, 2, 3, 4])
+def test_nonperishable_initial_inventory(
+    lead_time,
+):
+    history = [5, 15] * 7
+
+    original = common_initial_stock(
+        history=history,
+        lead_time=lead_time,
+        lookback=13,
+        initial_safety_multiplier=1.0,
+    )
+
+    refined, pipeline = common_initial_inventory(
+        history=history,
+        lead_time=lead_time,
+        family="CLEANING",
+        lookback=13,
+        initial_safety_multiplier=1.0,
+    )
+
+    assert refined == original
+    assert pipeline == {}
+
+def test_one_week_policy_ignores_earlier_pipeline():
+    weeks = pd.DataFrame({
+        "wk": range(6),
+        "units": [100.0] * 6,
+        "exclude_week": [False] * 6,
+    })
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        lead_time=3,
+        initial_stock=100,
+        initial_pipeline={
+            1: 100.0,
+            2: 100.0,
+        },
+        safety_weeks=0.0,
+        history=[100.0] * 13,
+        family="POULTRY",
+    )
+
+    first = out.iloc[0]
+
+    assert first["on_order"] == 200
+
+    assert first["arrival_week_demand"] == 100
+
+    assert first["projected_usable_stock"] == 0
+
+    assert first["target_stock"] == 100
+
+    assert first["order_qty"] == 100
+
+    assert first["order_arrival_week"] == 3
+
+def test_perishable_uses_arrival_week_forecast():
+    history = list(range(1, 105))
+
+    weeks = pd.DataFrame({
+        "wk": [0],
+        "units": [105.0],
+        "exclude_week": [False],
+    })
+
+    expected = forecast_horizon(
+        history + [105.0],
+        MODELS[1],
+        horizon=3,
+    )
+
+    out = simulate(
+        weeks,
+        MODELS[1],
+        lead_time=3,
+        initial_stock=105,
+        safety_weeks=0.0,
+        history=history,
+        family="POULTRY",
+    )
+
+    first = out.iloc[0]
+
+    assert first["lead_time_demand"] == (
+        pytest.approx(expected.sum())
+    )
+
+    assert first["arrival_week_demand"] == (
+        pytest.approx(expected[-1])
+    )
+
+    assert first["order_qty"] == (
+        math.ceil(expected[-1])
+    )
+
+    assert first["order_qty"] < (
+        first["lead_time_demand"]
+    )
+
+def test_dairy_projected_usable_stock():
+    batches = [
+        {
+            "arrival_week": 0,
+            "quantity": 80.0,
+        }
+    ]
+
+    pipeline = {
+        1: 100.0,
+    }
+
+    usable = projected_usable_stock(
+        batches=batches,
+        pipeline=pipeline,
+        forecasts=np.array([100.0, 100.0]),
+        current_week=0,
+        lead_time=2,
+        shelf_life=2,
+    )
+
+    assert usable == pytest.approx(80.0)
+
+@pytest.mark.parametrize(
+    "shelf_life, expected",
+    [
+        (1, 0.0),
+        (2, 0.0),
+        (3, 60.0),
+    ],
+)
+def test_projected_stock_respects_expiration(
+    shelf_life,
+    expected,
+):
+    usable = projected_usable_stock(
+        batches=[],
+        pipeline={1: 100.0},
+        forecasts=np.array([
+            20.0,
+            20.0,
+            100.0,
+        ]),
+        current_week=0,
+        lead_time=3,
+        shelf_life=shelf_life,
+    )
+
+    assert usable == pytest.approx(expected)
+
+def test_projection_does_not_modify_inventory():
+    batches = [
+        {
+            "arrival_week": 0,
+            "quantity": 80.0,
+        }
+    ]
+
+    pipeline = {1: 100.0}
+
+    original_batches = [
+        batch.copy()
+        for batch in batches
+    ]
+
+    original_pipeline = pipeline.copy()
+
+    projected_usable_stock(
+        batches=batches,
+        pipeline=pipeline,
+        forecasts=np.array([100.0, 100.0]),
+        current_week=0,
+        lead_time=2,
+        shelf_life=2,
+    )
+
+    assert batches == original_batches
+
+    assert pipeline == original_pipeline
+
+@pytest.mark.parametrize("family", [
+    "POULTRY",
+    "DAIRY",
+    "EGGS",
+    "CLEANING",
+])
+@pytest.mark.parametrize("lead_time", [1, 2, 3, 4])
+def test_refined_inventory_conservation(
+    family,
+    lead_time,
+):
+    history = [10.0, 20.0] * 13
+
+    demand = [
+        5, 25, 0, 30, 10, 40,
+        0, 15, 20, 5, 35, 10,
+    ]
+
+    weeks = pd.DataFrame({
+        "wk": range(len(demand)),
+        "units": demand,
+        "exclude_week": [False] * len(demand),
+    })
+
+    init, pipeline = common_initial_inventory(
+        history=history,
+        lead_time=lead_time,
+        family=family,
+    )
+
+    out = simulate(
+        weeks,
+        MODELS[0],
+        lead_time=lead_time,
+        initial_stock=init,
+        initial_pipeline=pipeline,
+        safety_weeks=1.0,
+        history=history,
+        family=family,
+    )
+
+    assert len(out) == len(demand)
+
+    np.testing.assert_allclose(
+        out["ending_stock"],
+        out["starting_stock"]
+        + out["received"]
+        - out["fulfilled"]
+        - out["spoiled_units"],
+        atol=1e-8,
+    )
+
+    np.testing.assert_allclose(
+        out["lost_units"],
+        out["demand"] - out["fulfilled"],
+        atol=1e-8,
+    )
+
+    np.testing.assert_allclose(
+        out["starting_stock"].iloc[1:],
+        out["ending_stock"].iloc[:-1],
+        atol=1e-8,
+    )
+
+    assert (out["ending_stock"] >= 0).all()
+    assert (out["order_qty"] >= 0).all()
+    assert (out["spoiled_units"] >= 0).all()
+    assert (out["lost_units"] >= 0).all()
+
+@pytest.mark.parametrize("family", [
+    "POULTRY",
+    "DAIRY",
+    "EGGS",
+])
+@pytest.mark.parametrize("lead_time", [1, 2, 3, 4])
+def test_perishable_no_future_leakage(
+    family,
+    lead_time,
+):
+    history = [10.0, 20.0] * 13
+
+    weeks_a = pd.DataFrame({
+        "wk": range(10),
+        "units": [15.0] * 10,
+        "exclude_week": [False] * 10,
+    })
+
+    weeks_b = weeks_a.copy()
+
+    # Modify demand in a future week.
+    weeks_b.loc[6, "units"] = 1000.0
+
+    init, pipeline = common_initial_inventory(
+        history=history,
+        lead_time=lead_time,
+        family=family,
+    )
+
+    kwargs = dict(
+        model=MODELS[0],
+        lead_time=lead_time,
+        initial_stock=init,
+        initial_pipeline=pipeline,
+        safety_weeks=1.0,
+        history=history,
+        family=family,
+    )
+
+    out_a = simulate(weeks_a, **kwargs)
+    out_b = simulate(weeks_b, **kwargs)
+
+    columns = [
+        "forecast_next",
+        "arrival_week_demand",
+        "projected_usable_stock",
+        "target_stock",
+        "order_qty",
+    ]
+
+    pd.testing.assert_frame_equal(
+        out_a.loc[:5, columns],
+        out_b.loc[:5, columns],
+    )
+
+@pytest.mark.parametrize("family", [
+    "POULTRY",
+    "DAIRY",
+    "EGGS",
+    "CLEANING",
+])
+@pytest.mark.parametrize("lead_time", [1, 2, 3, 4])
+def test_refined_calibration_and_test(
+    family,
+    lead_time,
+):
+    series = pd.DataFrame({
+        "wk": pd.date_range(
+            "2024-01-01",
+            periods=156,
+            freq="W-MON",
+        ),
+        "units": [100.0] * 156,
+        "exclude_week": [False] * 156,
+        "split": (
+            ["train"] * 104
+            + ["calib"] * 26
+            + ["test"] * 26
+        ),
+    })
+
+    calib, calib_traces = evaluate_calibration(
+        series,
+        lead_time=lead_time,
+        safety_grid=(0, 0.5, 1, 2, 4),
+        target_fill=0.95,
+        family=family,
+    )
+
+    test, test_traces = evaluate_test(
+        series,
+        calib,
+        lead_time=lead_time,
+        family=family,
+    )
+
+    assert len(calib) == len(MODELS)
+    assert len(test) == len(MODELS)
+
+    assert set(calib["model"]) == set(MODELS)
+    assert set(test["model"]) == set(MODELS)
+
+    assert calib["meets_target"].all()
+    assert test["meets_target"].all()
+
+    np.testing.assert_allclose(
+        calib["fill_rate"],
+        1.0,
+    )
+
+    np.testing.assert_allclose(
+        test["fill_rate"],
+        1.0,
+    )
+
+    np.testing.assert_allclose(
+        test["spoiled_units"],
+        0.0,
+    )
+
+    # The safety multiplier must remain frozen.
+    comparison = calib.merge(
+        test,
+        on="model",
+        suffixes=("_calib", "_test"),
+    )
+
+    np.testing.assert_allclose(
+        comparison["safety_multiplier_calib"],
+        comparison["safety_multiplier_test"],
+    )
+
+    # All models share common initial inventory.
+    assert calib["initial_stock"].nunique() == 1
+    assert test["initial_stock"].nunique() == 1
+
+    assert calib["initial_pipeline_units"].nunique() == 1
+    assert test["initial_pipeline_units"].nunique() == 1
+
+    if shelf_life_for_family(family) is not None:
+        expected_stock = 100.0
+        expected_pipeline = 100.0 * (lead_time - 1)
+    else:
+        expected_stock = 100.0 * lead_time
+        expected_pipeline = 0.0
+
+    np.testing.assert_allclose(
+        calib["initial_stock"],
+        expected_stock,
+    )
+
+    np.testing.assert_allclose(
+        test["initial_stock"],
+        expected_stock,
+    )
+
+    np.testing.assert_allclose(
+        calib["initial_pipeline_units"],
+        expected_pipeline,
+    )
+
+    np.testing.assert_allclose(
+        test["initial_pipeline_units"],
+        expected_pipeline,
+    )
+
+    for model in MODELS:
+        assert len(calib_traces[model]) == 26
+        assert len(test_traces[model]) == 26
+
+@pytest.mark.parametrize("pipeline", [
+    {0: 100},
+    {-1: 100},
+    {3: 100},
+    {1: -100},
+    {1: np.nan},
+    {1: np.inf},
+    {1.5: 100},
+])
+def test_invalid_initial_pipeline(pipeline):
+    weeks = pd.DataFrame({
+        "wk": range(5),
+        "units": [100.0] * 5,
+        "exclude_week": [False] * 5,
+    })
+
+    with pytest.raises(ValueError):
+        simulate(
+            weeks,
+            MODELS[0],
+            lead_time=3,
+            initial_stock=100,
+            initial_pipeline=pipeline,
+            history=[100.0] * 13,
+            family="POULTRY",
+        )

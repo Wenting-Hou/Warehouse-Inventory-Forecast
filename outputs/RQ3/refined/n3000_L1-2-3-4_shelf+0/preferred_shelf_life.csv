@@ -1,0 +1,17 @@
+shelf_life_weeks,lead_time,status,selected_models,tie
+1.0,1,feasible,Moving Average (4-week),False
+1.0,2,feasible,Croston (alpha=0.1),False
+1.0,3,feasible,Moving Average (4-week),False
+1.0,4,no_feasible_model,Moving Average (4-week),False
+2.0,1,feasible,Croston (alpha=0.1),False
+2.0,2,feasible,Moving Average (4-week),False
+2.0,3,no_feasible_model,Moving Average (4-week),False
+2.0,4,no_feasible_model,Moving Average (4-week),False
+3.0,1,no_feasible_model,Moving Average (4-week),False
+3.0,2,no_feasible_model,Moving Average (4-week),False
+3.0,3,no_feasible_model,Moving Average (4-week),False
+3.0,4,no_feasible_model,Moving Average (4-week),False
+,1,no_feasible_model,Moving Average (4-week),False
+,2,no_feasible_model,Moving Average (4-week),False
+,3,no_feasible_model,Moving Average (4-week),False
+,4,no_feasible_model,Moving Average (4-week),False

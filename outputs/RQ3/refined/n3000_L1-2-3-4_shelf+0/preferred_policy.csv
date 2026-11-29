@@ -1,0 +1,9 @@
+replenishment_policy,lead_time,status,selected_models,tie
+arrival_week_demand,1,feasible,Moving Average (4-week),False
+arrival_week_demand,2,feasible,Moving Average (4-week),False
+arrival_week_demand,3,no_feasible_model,Moving Average (4-week),False
+arrival_week_demand,4,no_feasible_model,Moving Average (4-week),False
+lead_time_demand,1,no_feasible_model,Moving Average (4-week),False
+lead_time_demand,2,no_feasible_model,Moving Average (4-week),False
+lead_time_demand,3,no_feasible_model,Moving Average (4-week),False
+lead_time_demand,4,no_feasible_model,Moving Average (4-week),False

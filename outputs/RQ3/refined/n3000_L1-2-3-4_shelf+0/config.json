@@ -1,0 +1,40 @@
+{
+  "sample_size": 3000,
+  "lead_times": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "shelf_adjustment": 0,
+  "target_fill": 0.95,
+  "safety_grid": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4
+  ],
+  "models": [
+    "Moving Average (4-week)",
+    "Seasonal Naive (52-week)",
+    "Croston (alpha=0.1)"
+  ],
+  "seed": 42,
+  "policy_version": "shelf_life_aware_v2",
+  "perishable_policy": "arrival_week_demand",
+  "nonperishable_policy": "lead_time_demand",
+  "perishable_safety_stock": "z * sigma",
+  "nonperishable_safety_stock": "z * sigma * sqrt(L)",
+  "perishable_initialization": "one week on hand plus L-1 scheduled deliveries",
+  "nonperishable_initialization": "common lead-time initial stock",
+  "initial_lookback": 13,
+  "initial_safety_multiplier": 1.0,
+  "inventory_consumption": "FIFO",
+  "future_actual_demand_used": false,
+  "safety_multiplier_frozen_in_test": true,
+  "forecast_source": "internal_traditional_benchmarks",
+  "safety_tuning": "original_common_grid"
+}

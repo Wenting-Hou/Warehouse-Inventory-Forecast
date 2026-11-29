@@ -1,0 +1,9 @@
+is_perishable,lead_time,status,selected_models,tie
+False,1,no_feasible_model,Moving Average (4-week),False
+False,2,no_feasible_model,Moving Average (4-week),False
+False,3,no_feasible_model,Moving Average (4-week),False
+False,4,no_feasible_model,Moving Average (4-week),False
+True,1,feasible,Moving Average (4-week),False
+True,2,feasible,Moving Average (4-week),False
+True,3,no_feasible_model,Moving Average (4-week),False
+True,4,no_feasible_model,Moving Average (4-week),False

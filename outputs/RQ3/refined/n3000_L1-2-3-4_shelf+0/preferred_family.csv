@@ -1,0 +1,77 @@
+family,lead_time,status,selected_models,tie
+AUTOMOTIVE,1,feasible,Croston (alpha=0.1),False
+AUTOMOTIVE,2,feasible,Croston (alpha=0.1),False
+AUTOMOTIVE,3,feasible,Moving Average (4-week),False
+AUTOMOTIVE,4,no_feasible_model,Moving Average (4-week),False
+BEAUTY,1,feasible,Seasonal Naive (52-week),False
+BEAUTY,2,no_feasible_model,Seasonal Naive (52-week),False
+BEAUTY,3,no_feasible_model,Moving Average (4-week),False
+BEAUTY,4,no_feasible_model,Moving Average (4-week),False
+BREAD/BAKERY,1,feasible,Croston (alpha=0.1),False
+BREAD/BAKERY,2,no_feasible_model,Moving Average (4-week),False
+BREAD/BAKERY,3,no_feasible_model,Moving Average (4-week),False
+BREAD/BAKERY,4,no_feasible_model,Moving Average (4-week),False
+CLEANING,1,no_feasible_model,Moving Average (4-week),False
+CLEANING,2,no_feasible_model,Moving Average (4-week),False
+CLEANING,3,no_feasible_model,Moving Average (4-week),False
+CLEANING,4,no_feasible_model,Moving Average (4-week),False
+DAIRY,1,feasible,Croston (alpha=0.1),False
+DAIRY,2,feasible,Moving Average (4-week),False
+DAIRY,3,no_feasible_model,Moving Average (4-week),False
+DAIRY,4,no_feasible_model,Moving Average (4-week),False
+DELI,1,feasible,Croston (alpha=0.1),False
+DELI,2,feasible,Croston (alpha=0.1),False
+DELI,3,feasible,Croston (alpha=0.1),False
+DELI,4,feasible,Croston (alpha=0.1),False
+EGGS,1,no_feasible_model,Moving Average (4-week),False
+EGGS,2,no_feasible_model,Moving Average (4-week),False
+EGGS,3,no_feasible_model,Moving Average (4-week),False
+EGGS,4,no_feasible_model,Moving Average (4-week),False
+FROZEN FOODS,1,feasible,Moving Average (4-week),False
+FROZEN FOODS,2,feasible,Moving Average (4-week),False
+FROZEN FOODS,3,feasible,Moving Average (4-week),False
+FROZEN FOODS,4,feasible,Moving Average (4-week),False
+GROCERY I,1,no_feasible_model,Moving Average (4-week),False
+GROCERY I,2,no_feasible_model,Moving Average (4-week),False
+GROCERY I,3,no_feasible_model,Moving Average (4-week),False
+GROCERY I,4,no_feasible_model,Moving Average (4-week),False
+GROCERY II,1,no_feasible_model,Moving Average (4-week),False
+GROCERY II,2,no_feasible_model,Seasonal Naive (52-week),False
+GROCERY II,3,no_feasible_model,Seasonal Naive (52-week),False
+GROCERY II,4,no_feasible_model,Seasonal Naive (52-week),False
+HARDWARE,1,feasible,Moving Average (4-week),False
+HARDWARE,2,no_feasible_model,Seasonal Naive (52-week),False
+HARDWARE,3,no_feasible_model,Moving Average (4-week),False
+HARDWARE,4,no_feasible_model,Moving Average (4-week),False
+LAWN AND GARDEN,1,feasible,Moving Average (4-week),False
+LAWN AND GARDEN,2,feasible,Moving Average (4-week),False
+LAWN AND GARDEN,3,feasible,Seasonal Naive (52-week),False
+LAWN AND GARDEN,4,feasible,Seasonal Naive (52-week),False
+LINGERIE,1,no_feasible_model,Moving Average (4-week),False
+LINGERIE,2,no_feasible_model,Moving Average (4-week),False
+LINGERIE,3,no_feasible_model,Moving Average (4-week),False
+LINGERIE,4,no_feasible_model,Moving Average (4-week),False
+"LIQUOR,WINE,BEER",1,feasible,Moving Average (4-week),False
+"LIQUOR,WINE,BEER",2,feasible,Moving Average (4-week),False
+"LIQUOR,WINE,BEER",3,no_feasible_model,Moving Average (4-week),False
+"LIQUOR,WINE,BEER",4,no_feasible_model,Moving Average (4-week),False
+MEATS,1,feasible,Moving Average (4-week),False
+MEATS,2,feasible,Seasonal Naive (52-week),False
+MEATS,3,feasible,Moving Average (4-week),False
+MEATS,4,feasible,Moving Average (4-week),False
+PERSONAL CARE,1,feasible,Moving Average (4-week),False
+PERSONAL CARE,2,no_feasible_model,Moving Average (4-week),False
+PERSONAL CARE,3,no_feasible_model,Moving Average (4-week),False
+PERSONAL CARE,4,no_feasible_model,Moving Average (4-week),False
+POULTRY,1,feasible,Moving Average (4-week),False
+POULTRY,2,feasible,Croston (alpha=0.1),False
+POULTRY,3,feasible,Moving Average (4-week),False
+POULTRY,4,no_feasible_model,Croston (alpha=0.1),False
+PREPARED FOODS,1,feasible,Croston (alpha=0.1),False
+PREPARED FOODS,2,feasible,Croston (alpha=0.1),False
+PREPARED FOODS,3,feasible,Croston (alpha=0.1),False
+PREPARED FOODS,4,feasible,Croston (alpha=0.1),False
+SEAFOOD,1,feasible,Croston (alpha=0.1),False
+SEAFOOD,2,feasible,Croston (alpha=0.1),False
+SEAFOOD,3,feasible,Moving Average (4-week),False
+SEAFOOD,4,feasible,Moving Average (4-week),False

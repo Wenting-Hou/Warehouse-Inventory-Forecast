@@ -159,7 +159,84 @@ def forecast_horizon(history, model, horizon):
 
     raise ValueError(f"Unknown model: {model}")
 
+def projected_usable_stock(
+    batches,
+    pipeline,
+    forecasts,
+    current_week,
+    lead_time,
+    shelf_life,
+):
+    """Project usable stock at the start of the arrival week.
 
+    Uses only current inventory, scheduled receipts and
+    forecasts available at the current decision time.
+
+    Does not modify the actual inventory or pipeline.
+    """
+    if shelf_life == 1:
+        return 0.0
+
+    projected_batches = [
+        batch.copy() for batch in batches
+    ]
+
+    arrival_week = current_week + lead_time
+
+    # Simulate weeks before the new order arrives.
+    for future_week in range(
+        current_week + 1,
+        arrival_week,
+    ):
+        received = pipeline.get(future_week, 0.0)
+
+        if received > 0:
+            projected_batches.append({
+                "arrival_week": future_week,
+                "quantity": float(received),
+            })
+
+        # Consume projected inventory using FIFO.
+        forecast_index = future_week - current_week - 1
+
+        remaining_demand = float(
+            forecasts[forecast_index]
+        )
+
+        for batch in projected_batches:
+            sold = min(
+                batch["quantity"],
+                remaining_demand,
+            )
+
+            batch["quantity"] -= sold
+            remaining_demand -= sold
+
+            if remaining_demand <= 0:
+                break
+
+        # Remove inventory that expires before
+        # the new order arrives.
+        projected_batches = [
+            batch
+            for batch in projected_batches
+            if batch["quantity"] > 1e-10
+            and (
+                future_week
+                - batch["arrival_week"]
+                + 1
+            ) < shelf_life
+        ]
+
+    # Only inventory still usable in the arrival week.
+    usable_stock = sum(
+        batch["quantity"]
+        for batch in projected_batches
+        if arrival_week - batch["arrival_week"]
+        < shelf_life
+    )
+
+    return float(usable_stock)
 
 def simulate(
     weeks,
@@ -184,10 +261,6 @@ def simulate(
         or lead_time not in LEAD_TIME_SCENARIOS
     ):
         raise ValueError("lead_time must be an integer from 1 to 4")
-
-    if initial_pipeline is not None:
-        raise ValueError("Initial pipeline must be empty")
-
     if (
         not np.isfinite(initial_stock)
         or initial_stock < 0
@@ -213,7 +286,32 @@ def simulate(
         if initial_stock > 0 else []
     )
 
+    # Initial pipeline contains deliveries scheduled
+    # before the simulation period begins.
     pipeline = {}
+
+    if initial_pipeline is not None:
+        for arrival, quantity in initial_pipeline.items():
+            if (
+                not isinstance(arrival, (int, np.integer))
+                or isinstance(arrival, (bool, np.bool_))
+                or not 1 <= arrival < lead_time
+            ):
+                raise ValueError(
+                    "Initial pipeline arrival must be "
+                    "between week 1 and lead_time - 1"
+                )
+
+            quantity = float(quantity)
+
+            if not np.isfinite(quantity) or quantity < 0:
+                raise ValueError(
+                    "Invalid initial pipeline quantity"
+                )
+
+            if quantity > 0:
+                pipeline[int(arrival)] = quantity
+
     rows = []
 
     for t, row in enumerate(weeks.itertuples(index=False)):
@@ -291,7 +389,7 @@ def simulate(
         if not exclude:
             hist.append(demand)
 
-        # 5. Forecast cumulative lead-time demand.
+              # 5. Forecast demand over the replenishment horizon.
         forecasts = forecast_horizon(
             hist,
             model,
@@ -300,6 +398,7 @@ def simulate(
 
         prediction = float(forecasts[0])
         lead_time_demand = float(forecasts.sum())
+        arrival_week_demand = float(forecasts[-1])
 
         recent = np.asarray(hist[-13:], dtype=float)
 
@@ -308,21 +407,51 @@ def simulate(
             if len(recent) > 1 else 0.0
         )
 
-        safety_stock = (
-            safety_weeks * sigma * math.sqrt(lead_time)
-        )
-
-        target = math.ceil(
-            lead_time_demand + safety_stock
-        )
-
-        # 6. Reorder after spoiled stock has been removed.
         on_order = sum(pipeline.values())
+
+        # 6. Apply shelf-life-aware replenishment policy.
+        if shelf_life is None:
+
+            # Nonperishable: retain original policy.
+            replenishment_policy = "lead_time_demand"
+
+            safety_stock = (
+                safety_weeks
+                * sigma
+                * math.sqrt(lead_time)
+            )
+
+            target = math.ceil(
+                lead_time_demand + safety_stock
+            )
+
+            projected_stock = ending_stock + on_order
+
+        else:
+
+            # Perishable: replenish for the arrival week.
+            replenishment_policy = "arrival_week_demand"
+
+            safety_stock = safety_weeks * sigma
+
+            target = math.ceil(
+                arrival_week_demand + safety_stock
+            )
+
+            projected_stock = projected_usable_stock(
+                batches=batches,
+                pipeline=pipeline,
+                forecasts=forecasts,
+                current_week=t,
+                lead_time=lead_time,
+                shelf_life=shelf_life,
+            )
 
         order = max(
             0.0,
-            target - ending_stock - on_order,
+            target - projected_stock,
         )
+
 
         arrival_week = np.nan
 
@@ -352,6 +481,14 @@ def simulate(
             "average_week_stock": average_week_stock,
             "forecast_next": prediction,
             "lead_time_demand": lead_time_demand,
+            "arrival_week_demand": arrival_week_demand,
+            "projected_usable_stock": (
+                projected_stock
+                if shelf_life is not None
+                else np.nan
+            ),
+            "replenishment_policy": replenishment_policy,
+            "shelf_life_weeks": shelf_life,
             "safety_stock": safety_stock,
             "target_stock": target,
             "on_order": on_order,
@@ -361,8 +498,6 @@ def simulate(
         })
 
     return pd.DataFrame(rows)
-
-
 
 
 def score(results):
@@ -467,6 +602,56 @@ def common_initial_stock(
         math.ceil(expected_demand + safety_stock)
     )
 
+def common_initial_inventory(
+    history,
+    lead_time,
+    family=None,
+    shelf_life_adjustment=0,
+    lookback=13,
+    initial_safety_multiplier=1.0,
+):
+    """Return common initial on-hand stock and pipeline.
+
+    Nonperishables retain the original initialization.
+
+    Perishables start with one week of stock and
+    scheduled weekly deliveries until newly placed
+    orders can arrive.
+    """
+    shelf_life = shelf_life_for_family(
+        family,
+        shelf_life_adjustment,
+    )
+
+    if shelf_life is None:
+
+        initial_stock = common_initial_stock(
+            history=history,
+            lead_time=lead_time,
+            lookback=lookback,
+            initial_safety_multiplier=(
+                initial_safety_multiplier
+            ),
+        )
+
+        return initial_stock, {}
+
+    weekly_stock = common_initial_stock(
+        history=history,
+        lead_time=1,
+        lookback=lookback,
+        initial_safety_multiplier=(
+            initial_safety_multiplier
+        ),
+    )
+
+    initial_pipeline = {
+        week: float(weekly_stock)
+        for week in range(1, lead_time)
+    }
+
+    return weekly_stock, initial_pipeline
+
 def evaluate_calibration(
     series,
     lead_time=1,
@@ -511,9 +696,11 @@ def evaluate_calibration(
     
     # Same initial inventory for every model and safety
     # multiplier within this calibration experiment.
-    init = common_initial_stock(
+    init, initial_pipeline = common_initial_inventory(
         history=hist,
         lead_time=lead_time,
+        family=family,
+        shelf_life_adjustment=shelf_life_adjustment,
         lookback=13,
         initial_safety_multiplier=1.0,
     )
@@ -535,6 +722,7 @@ def evaluate_calibration(
                 model,
                 lead_time=lead_time,
                 initial_stock=init,
+                initial_pipeline=initial_pipeline,
                 safety_weeks=z,
                 history=hist,
                 family=family,
@@ -581,6 +769,9 @@ def evaluate_calibration(
             "family": family,
             "safety_multiplier": z,
             "initial_stock": init,
+            "initial_pipeline_units": float(
+                sum(initial_pipeline.values())
+            ),
             "meets_target": bool(
                 np.isfinite(metrics["fill_rate"])
                 and metrics["fill_rate"] >= target_fill
@@ -645,14 +836,19 @@ def evaluate_test(
             "No eligible pre-test demand observations"
         )
 
-    # IMPORTANT:
-    # Calculate initial inventory ONCE.
-    # It does not depend on model or safety multiplier.
-    shared_initial_stock = common_initial_stock(
-        history=hist,
-        lead_time=lead_time,
-        lookback=initial_lookback,
-        initial_safety_multiplier=initial_safety_multiplier,
+    # Calculate common initial inventory once.
+    # Independent of model and calibrated safety multiplier.
+    shared_initial_stock, initial_pipeline = (
+        common_initial_inventory(
+            history=hist,
+            lead_time=lead_time,
+            family=family,
+            shelf_life_adjustment=shelf_life_adjustment,
+            lookback=initial_lookback,
+            initial_safety_multiplier=(
+                initial_safety_multiplier
+            ),
+        )
     )
 
     rows = []
@@ -660,13 +856,13 @@ def evaluate_test(
 
     for r in calibrated.itertuples(index=False):
 
-        # Safety multiplier is frozen from calibration.
-        # Only the replenishment policy differs by model.
+    # Safety multiplier is frozen from calibration.
         out = simulate(
             test,
             r.model,
             lead_time=lead_time,
             initial_stock=shared_initial_stock,
+            initial_pipeline=initial_pipeline,
             safety_weeks=r.safety_multiplier,
             history=hist,
             family=family,
@@ -681,6 +877,9 @@ def evaluate_test(
             "lead_time": lead_time,
             "safety_multiplier": r.safety_multiplier,
             "initial_stock": shared_initial_stock,
+            "initial_pipeline_units": float(
+                sum(initial_pipeline.values())
+            ),
             "meets_target": bool(
                 np.isfinite(metrics["fill_rate"])
                 and metrics["fill_rate"] >= 0.95

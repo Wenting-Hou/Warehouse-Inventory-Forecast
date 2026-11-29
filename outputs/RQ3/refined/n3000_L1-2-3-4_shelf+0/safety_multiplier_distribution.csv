@@ -1,0 +1,337 @@
+segment,lead_time,model,safety_multiplier,cases,share
+erratic,1,Croston (alpha=0.1),0.0,10,0.01349527665317139
+erratic,1,Croston (alpha=0.1),0.5,53,0.07152496626180836
+erratic,1,Croston (alpha=0.1),1.0,104,0.14035087719298245
+erratic,1,Croston (alpha=0.1),1.5,113,0.1524966261808367
+erratic,1,Croston (alpha=0.1),2.0,73,0.09851551956815115
+erratic,1,Croston (alpha=0.1),3.0,99,0.13360323886639677
+erratic,1,Croston (alpha=0.1),4.0,289,0.3900134952766532
+erratic,1,Moving Average (4-week),0.0,3,0.004048582995951417
+erratic,1,Moving Average (4-week),0.5,23,0.0310391363022942
+erratic,1,Moving Average (4-week),1.0,113,0.1524966261808367
+erratic,1,Moving Average (4-week),1.5,118,0.1592442645074224
+erratic,1,Moving Average (4-week),2.0,106,0.14304993252361672
+erratic,1,Moving Average (4-week),3.0,101,0.13630229419703105
+erratic,1,Moving Average (4-week),4.0,277,0.3738191632928475
+erratic,1,Seasonal Naive (52-week),0.0,64,0.08636977058029689
+erratic,1,Seasonal Naive (52-week),0.5,63,0.08502024291497975
+erratic,1,Seasonal Naive (52-week),1.0,71,0.09581646423751687
+erratic,1,Seasonal Naive (52-week),1.5,113,0.1524966261808367
+erratic,1,Seasonal Naive (52-week),2.0,85,0.11470985155195682
+erratic,1,Seasonal Naive (52-week),3.0,148,0.19973009446693657
+erratic,1,Seasonal Naive (52-week),4.0,197,0.2658569500674764
+erratic,2,Croston (alpha=0.1),0.0,25,0.033738191632928474
+erratic,2,Croston (alpha=0.1),0.5,51,0.06882591093117409
+erratic,2,Croston (alpha=0.1),1.0,80,0.10796221322537113
+erratic,2,Croston (alpha=0.1),1.5,87,0.11740890688259109
+erratic,2,Croston (alpha=0.1),2.0,63,0.08502024291497975
+erratic,2,Croston (alpha=0.1),3.0,93,0.12550607287449392
+erratic,2,Croston (alpha=0.1),4.0,342,0.46153846153846156
+erratic,2,Moving Average (4-week),0.0,7,0.009446693657219974
+erratic,2,Moving Average (4-week),0.5,30,0.04048582995951417
+erratic,2,Moving Average (4-week),1.0,66,0.08906882591093117
+erratic,2,Moving Average (4-week),1.5,106,0.14304993252361672
+erratic,2,Moving Average (4-week),2.0,86,0.11605937921727395
+erratic,2,Moving Average (4-week),3.0,102,0.13765182186234817
+erratic,2,Moving Average (4-week),4.0,344,0.4642375168690958
+erratic,2,Seasonal Naive (52-week),0.0,85,0.11470985155195682
+erratic,2,Seasonal Naive (52-week),0.5,67,0.09041835357624832
+erratic,2,Seasonal Naive (52-week),1.0,67,0.09041835357624832
+erratic,2,Seasonal Naive (52-week),1.5,62,0.08367071524966262
+erratic,2,Seasonal Naive (52-week),2.0,77,0.1039136302294197
+erratic,2,Seasonal Naive (52-week),3.0,107,0.14439946018893388
+erratic,2,Seasonal Naive (52-week),4.0,276,0.3724696356275304
+erratic,3,Croston (alpha=0.1),0.0,36,0.048582995951417005
+erratic,3,Croston (alpha=0.1),0.5,45,0.06072874493927125
+erratic,3,Croston (alpha=0.1),1.0,72,0.09716599190283401
+erratic,3,Croston (alpha=0.1),1.5,81,0.10931174089068826
+erratic,3,Croston (alpha=0.1),2.0,53,0.07152496626180836
+erratic,3,Croston (alpha=0.1),3.0,97,0.13090418353576247
+erratic,3,Croston (alpha=0.1),4.0,357,0.4817813765182186
+erratic,3,Moving Average (4-week),0.0,13,0.017543859649122806
+erratic,3,Moving Average (4-week),0.5,26,0.03508771929824561
+erratic,3,Moving Average (4-week),1.0,58,0.07827260458839407
+erratic,3,Moving Average (4-week),1.5,102,0.13765182186234817
+erratic,3,Moving Average (4-week),2.0,76,0.10256410256410256
+erratic,3,Moving Average (4-week),3.0,98,0.13225371120107962
+erratic,3,Moving Average (4-week),4.0,368,0.4966261808367072
+erratic,3,Seasonal Naive (52-week),0.0,118,0.1592442645074224
+erratic,3,Seasonal Naive (52-week),0.5,64,0.08636977058029689
+erratic,3,Seasonal Naive (52-week),1.0,51,0.06882591093117409
+erratic,3,Seasonal Naive (52-week),1.5,47,0.06342780026990553
+erratic,3,Seasonal Naive (52-week),2.0,58,0.07827260458839407
+erratic,3,Seasonal Naive (52-week),3.0,106,0.14304993252361672
+erratic,3,Seasonal Naive (52-week),4.0,297,0.4008097165991903
+erratic,4,Croston (alpha=0.1),0.0,54,0.0728744939271255
+erratic,4,Croston (alpha=0.1),0.5,50,0.06747638326585695
+erratic,4,Croston (alpha=0.1),1.0,68,0.09176788124156546
+erratic,4,Croston (alpha=0.1),1.5,61,0.08232118758434548
+erratic,4,Croston (alpha=0.1),2.0,56,0.07557354925775979
+erratic,4,Croston (alpha=0.1),3.0,86,0.11605937921727395
+erratic,4,Croston (alpha=0.1),4.0,366,0.4939271255060729
+erratic,4,Moving Average (4-week),0.0,20,0.02699055330634278
+erratic,4,Moving Average (4-week),0.5,37,0.04993252361673414
+erratic,4,Moving Average (4-week),1.0,71,0.09581646423751687
+erratic,4,Moving Average (4-week),1.5,69,0.0931174089068826
+erratic,4,Moving Average (4-week),2.0,64,0.08636977058029689
+erratic,4,Moving Average (4-week),3.0,106,0.14304993252361672
+erratic,4,Moving Average (4-week),4.0,374,0.50472334682861
+erratic,4,Seasonal Naive (52-week),0.0,151,0.203778677462888
+erratic,4,Seasonal Naive (52-week),0.5,50,0.06747638326585695
+erratic,4,Seasonal Naive (52-week),1.0,41,0.0553306342780027
+erratic,4,Seasonal Naive (52-week),1.5,59,0.0796221322537112
+erratic,4,Seasonal Naive (52-week),2.0,47,0.06342780026990553
+erratic,4,Seasonal Naive (52-week),3.0,102,0.13765182186234817
+erratic,4,Seasonal Naive (52-week),4.0,291,0.39271255060728744
+intermittent,1,Croston (alpha=0.1),0.0,52,0.07222222222222222
+intermittent,1,Croston (alpha=0.1),0.5,47,0.06527777777777778
+intermittent,1,Croston (alpha=0.1),1.0,130,0.18055555555555555
+intermittent,1,Croston (alpha=0.1),1.5,183,0.25416666666666665
+intermittent,1,Croston (alpha=0.1),2.0,100,0.1388888888888889
+intermittent,1,Croston (alpha=0.1),3.0,104,0.14444444444444443
+intermittent,1,Croston (alpha=0.1),4.0,104,0.14444444444444443
+intermittent,1,Moving Average (4-week),0.0,34,0.04722222222222222
+intermittent,1,Moving Average (4-week),0.5,39,0.05416666666666667
+intermittent,1,Moving Average (4-week),1.0,147,0.20416666666666666
+intermittent,1,Moving Average (4-week),1.5,185,0.2569444444444444
+intermittent,1,Moving Average (4-week),2.0,111,0.15416666666666667
+intermittent,1,Moving Average (4-week),3.0,106,0.14722222222222223
+intermittent,1,Moving Average (4-week),4.0,98,0.1361111111111111
+intermittent,1,Seasonal Naive (52-week),0.0,49,0.06805555555555555
+intermittent,1,Seasonal Naive (52-week),0.5,71,0.09861111111111111
+intermittent,1,Seasonal Naive (52-week),1.0,64,0.08888888888888889
+intermittent,1,Seasonal Naive (52-week),1.5,121,0.16805555555555557
+intermittent,1,Seasonal Naive (52-week),2.0,98,0.1361111111111111
+intermittent,1,Seasonal Naive (52-week),3.0,165,0.22916666666666666
+intermittent,1,Seasonal Naive (52-week),4.0,152,0.2111111111111111
+intermittent,2,Croston (alpha=0.1),0.0,54,0.075
+intermittent,2,Croston (alpha=0.1),0.5,53,0.07361111111111111
+intermittent,2,Croston (alpha=0.1),1.0,115,0.1597222222222222
+intermittent,2,Croston (alpha=0.1),1.5,135,0.1875
+intermittent,2,Croston (alpha=0.1),2.0,106,0.14722222222222223
+intermittent,2,Croston (alpha=0.1),3.0,120,0.16666666666666666
+intermittent,2,Croston (alpha=0.1),4.0,137,0.19027777777777777
+intermittent,2,Moving Average (4-week),0.0,40,0.05555555555555555
+intermittent,2,Moving Average (4-week),0.5,42,0.058333333333333334
+intermittent,2,Moving Average (4-week),1.0,113,0.15694444444444444
+intermittent,2,Moving Average (4-week),1.5,140,0.19444444444444445
+intermittent,2,Moving Average (4-week),2.0,110,0.1527777777777778
+intermittent,2,Moving Average (4-week),3.0,139,0.19305555555555556
+intermittent,2,Moving Average (4-week),4.0,136,0.18888888888888888
+intermittent,2,Seasonal Naive (52-week),0.0,82,0.11388888888888889
+intermittent,2,Seasonal Naive (52-week),0.5,56,0.07777777777777778
+intermittent,2,Seasonal Naive (52-week),1.0,76,0.10555555555555556
+intermittent,2,Seasonal Naive (52-week),1.5,77,0.10694444444444444
+intermittent,2,Seasonal Naive (52-week),2.0,87,0.12083333333333333
+intermittent,2,Seasonal Naive (52-week),3.0,150,0.20833333333333334
+intermittent,2,Seasonal Naive (52-week),4.0,192,0.26666666666666666
+intermittent,3,Croston (alpha=0.1),0.0,71,0.09861111111111111
+intermittent,3,Croston (alpha=0.1),0.5,71,0.09861111111111111
+intermittent,3,Croston (alpha=0.1),1.0,93,0.12916666666666668
+intermittent,3,Croston (alpha=0.1),1.5,119,0.16527777777777777
+intermittent,3,Croston (alpha=0.1),2.0,100,0.1388888888888889
+intermittent,3,Croston (alpha=0.1),3.0,126,0.175
+intermittent,3,Croston (alpha=0.1),4.0,140,0.19444444444444445
+intermittent,3,Moving Average (4-week),0.0,61,0.08472222222222223
+intermittent,3,Moving Average (4-week),0.5,59,0.08194444444444444
+intermittent,3,Moving Average (4-week),1.0,102,0.14166666666666666
+intermittent,3,Moving Average (4-week),1.5,120,0.16666666666666666
+intermittent,3,Moving Average (4-week),2.0,93,0.12916666666666668
+intermittent,3,Moving Average (4-week),3.0,127,0.1763888888888889
+intermittent,3,Moving Average (4-week),4.0,158,0.21944444444444444
+intermittent,3,Seasonal Naive (52-week),0.0,103,0.14305555555555555
+intermittent,3,Seasonal Naive (52-week),0.5,64,0.08888888888888889
+intermittent,3,Seasonal Naive (52-week),1.0,66,0.09166666666666666
+intermittent,3,Seasonal Naive (52-week),1.5,74,0.10277777777777777
+intermittent,3,Seasonal Naive (52-week),2.0,71,0.09861111111111111
+intermittent,3,Seasonal Naive (52-week),3.0,125,0.1736111111111111
+intermittent,3,Seasonal Naive (52-week),4.0,217,0.3013888888888889
+intermittent,4,Croston (alpha=0.1),0.0,98,0.1361111111111111
+intermittent,4,Croston (alpha=0.1),0.5,72,0.1
+intermittent,4,Croston (alpha=0.1),1.0,103,0.14305555555555555
+intermittent,4,Croston (alpha=0.1),1.5,93,0.12916666666666668
+intermittent,4,Croston (alpha=0.1),2.0,92,0.12777777777777777
+intermittent,4,Croston (alpha=0.1),3.0,114,0.15833333333333333
+intermittent,4,Croston (alpha=0.1),4.0,148,0.20555555555555555
+intermittent,4,Moving Average (4-week),0.0,96,0.13333333333333333
+intermittent,4,Moving Average (4-week),0.5,68,0.09444444444444444
+intermittent,4,Moving Average (4-week),1.0,101,0.14027777777777778
+intermittent,4,Moving Average (4-week),1.5,95,0.13194444444444445
+intermittent,4,Moving Average (4-week),2.0,80,0.1111111111111111
+intermittent,4,Moving Average (4-week),3.0,117,0.1625
+intermittent,4,Moving Average (4-week),4.0,163,0.2263888888888889
+intermittent,4,Seasonal Naive (52-week),0.0,129,0.17916666666666667
+intermittent,4,Seasonal Naive (52-week),0.5,68,0.09444444444444444
+intermittent,4,Seasonal Naive (52-week),1.0,64,0.08888888888888889
+intermittent,4,Seasonal Naive (52-week),1.5,65,0.09027777777777778
+intermittent,4,Seasonal Naive (52-week),2.0,71,0.09861111111111111
+intermittent,4,Seasonal Naive (52-week),3.0,108,0.15
+intermittent,4,Seasonal Naive (52-week),4.0,215,0.2986111111111111
+lumpy,1,Croston (alpha=0.1),0.0,31,0.043115438108484005
+lumpy,1,Croston (alpha=0.1),0.5,27,0.037552155771905425
+lumpy,1,Croston (alpha=0.1),1.0,77,0.1070931849791377
+lumpy,1,Croston (alpha=0.1),1.5,102,0.14186369958275383
+lumpy,1,Croston (alpha=0.1),2.0,105,0.14603616133518776
+lumpy,1,Croston (alpha=0.1),3.0,120,0.16689847009735745
+lumpy,1,Croston (alpha=0.1),4.0,257,0.3574408901251738
+lumpy,1,Moving Average (4-week),0.0,20,0.027816411682892908
+lumpy,1,Moving Average (4-week),0.5,22,0.030598052851182198
+lumpy,1,Moving Average (4-week),1.0,83,0.11543810848400557
+lumpy,1,Moving Average (4-week),1.5,117,0.1627260083449235
+lumpy,1,Moving Average (4-week),2.0,105,0.14603616133518776
+lumpy,1,Moving Average (4-week),3.0,131,0.18219749652294853
+lumpy,1,Moving Average (4-week),4.0,241,0.33518776077885953
+lumpy,1,Seasonal Naive (52-week),0.0,48,0.06675938803894298
+lumpy,1,Seasonal Naive (52-week),0.5,31,0.043115438108484005
+lumpy,1,Seasonal Naive (52-week),1.0,52,0.07232267037552156
+lumpy,1,Seasonal Naive (52-week),1.5,73,0.10152990264255911
+lumpy,1,Seasonal Naive (52-week),2.0,91,0.12656467315716272
+lumpy,1,Seasonal Naive (52-week),3.0,148,0.20584144645340752
+lumpy,1,Seasonal Naive (52-week),4.0,276,0.38386648122392214
+lumpy,2,Croston (alpha=0.1),0.0,46,0.06397774687065369
+lumpy,2,Croston (alpha=0.1),0.5,31,0.043115438108484005
+lumpy,2,Croston (alpha=0.1),1.0,64,0.0890125173852573
+lumpy,2,Croston (alpha=0.1),1.5,83,0.11543810848400557
+lumpy,2,Croston (alpha=0.1),2.0,88,0.12239221140472879
+lumpy,2,Croston (alpha=0.1),3.0,114,0.15855354659248957
+lumpy,2,Croston (alpha=0.1),4.0,293,0.40751043115438107
+lumpy,2,Moving Average (4-week),0.0,27,0.037552155771905425
+lumpy,2,Moving Average (4-week),0.5,35,0.048678720445062586
+lumpy,2,Moving Average (4-week),1.0,61,0.08484005563282336
+lumpy,2,Moving Average (4-week),1.5,100,0.13908205841446453
+lumpy,2,Moving Average (4-week),2.0,82,0.11404728789986092
+lumpy,2,Moving Average (4-week),3.0,128,0.1780250347705146
+lumpy,2,Moving Average (4-week),4.0,286,0.39777468706536856
+lumpy,2,Seasonal Naive (52-week),0.0,75,0.1043115438108484
+lumpy,2,Seasonal Naive (52-week),0.5,34,0.04728789986091794
+lumpy,2,Seasonal Naive (52-week),1.0,39,0.054242002781641166
+lumpy,2,Seasonal Naive (52-week),1.5,68,0.09457579972183588
+lumpy,2,Seasonal Naive (52-week),2.0,63,0.08762169680111266
+lumpy,2,Seasonal Naive (52-week),3.0,124,0.17246175243393602
+lumpy,2,Seasonal Naive (52-week),4.0,316,0.43949930458970793
+lumpy,3,Croston (alpha=0.1),0.0,60,0.08344923504867872
+lumpy,3,Croston (alpha=0.1),0.5,38,0.05285118219749652
+lumpy,3,Croston (alpha=0.1),1.0,50,0.06954102920723226
+lumpy,3,Croston (alpha=0.1),1.5,83,0.11543810848400557
+lumpy,3,Croston (alpha=0.1),2.0,73,0.10152990264255911
+lumpy,3,Croston (alpha=0.1),3.0,110,0.15299026425591097
+lumpy,3,Croston (alpha=0.1),4.0,305,0.4242002781641168
+lumpy,3,Moving Average (4-week),0.0,42,0.0584144645340751
+lumpy,3,Moving Average (4-week),0.5,43,0.059805285118219746
+lumpy,3,Moving Average (4-week),1.0,75,0.1043115438108484
+lumpy,3,Moving Average (4-week),1.5,69,0.09596662030598054
+lumpy,3,Moving Average (4-week),2.0,71,0.09874826147426982
+lumpy,3,Moving Average (4-week),3.0,121,0.16828929068150209
+lumpy,3,Moving Average (4-week),4.0,298,0.4144645340751043
+lumpy,3,Seasonal Naive (52-week),0.0,106,0.1474269819193324
+lumpy,3,Seasonal Naive (52-week),0.5,33,0.0458970792767733
+lumpy,3,Seasonal Naive (52-week),1.0,45,0.06258692628650904
+lumpy,3,Seasonal Naive (52-week),1.5,50,0.06954102920723226
+lumpy,3,Seasonal Naive (52-week),2.0,58,0.08066759388038942
+lumpy,3,Seasonal Naive (52-week),3.0,108,0.1502086230876217
+lumpy,3,Seasonal Naive (52-week),4.0,319,0.44367176634214184
+lumpy,4,Croston (alpha=0.1),0.0,77,0.1070931849791377
+lumpy,4,Croston (alpha=0.1),0.5,33,0.0458970792767733
+lumpy,4,Croston (alpha=0.1),1.0,66,0.0917941585535466
+lumpy,4,Croston (alpha=0.1),1.5,67,0.09318497913769123
+lumpy,4,Croston (alpha=0.1),2.0,73,0.10152990264255911
+lumpy,4,Croston (alpha=0.1),3.0,102,0.14186369958275383
+lumpy,4,Croston (alpha=0.1),4.0,301,0.41863699582753827
+lumpy,4,Moving Average (4-week),0.0,72,0.10013908205841446
+lumpy,4,Moving Average (4-week),0.5,33,0.0458970792767733
+lumpy,4,Moving Average (4-week),1.0,66,0.0917941585535466
+lumpy,4,Moving Average (4-week),1.5,68,0.09457579972183588
+lumpy,4,Moving Average (4-week),2.0,80,0.11126564673157163
+lumpy,4,Moving Average (4-week),3.0,93,0.12934631432545202
+lumpy,4,Moving Average (4-week),4.0,307,0.42698191933240615
+lumpy,4,Seasonal Naive (52-week),0.0,127,0.17663421418636996
+lumpy,4,Seasonal Naive (52-week),0.5,32,0.04450625869262865
+lumpy,4,Seasonal Naive (52-week),1.0,40,0.055632823365785816
+lumpy,4,Seasonal Naive (52-week),1.5,44,0.061196105702364396
+lumpy,4,Seasonal Naive (52-week),2.0,56,0.07788595271210014
+lumpy,4,Seasonal Naive (52-week),3.0,96,0.13351877607788595
+lumpy,4,Seasonal Naive (52-week),4.0,324,0.4506258692628651
+smooth,1,Croston (alpha=0.1),0.0,26,0.034759358288770054
+smooth,1,Croston (alpha=0.1),0.5,163,0.2179144385026738
+smooth,1,Croston (alpha=0.1),1.0,200,0.26737967914438504
+smooth,1,Croston (alpha=0.1),1.5,140,0.18716577540106952
+smooth,1,Croston (alpha=0.1),2.0,89,0.11898395721925134
+smooth,1,Croston (alpha=0.1),3.0,58,0.07754010695187166
+smooth,1,Croston (alpha=0.1),4.0,72,0.0962566844919786
+smooth,1,Moving Average (4-week),0.0,6,0.008021390374331552
+smooth,1,Moving Average (4-week),0.5,102,0.13636363636363635
+smooth,1,Moving Average (4-week),1.0,264,0.35294117647058826
+smooth,1,Moving Average (4-week),1.5,170,0.22727272727272727
+smooth,1,Moving Average (4-week),2.0,75,0.10026737967914438
+smooth,1,Moving Average (4-week),3.0,66,0.08823529411764706
+smooth,1,Moving Average (4-week),4.0,65,0.08689839572192513
+smooth,1,Seasonal Naive (52-week),0.0,104,0.13903743315508021
+smooth,1,Seasonal Naive (52-week),0.5,109,0.14572192513368984
+smooth,1,Seasonal Naive (52-week),1.0,116,0.15508021390374332
+smooth,1,Seasonal Naive (52-week),1.5,124,0.1657754010695187
+smooth,1,Seasonal Naive (52-week),2.0,104,0.13903743315508021
+smooth,1,Seasonal Naive (52-week),3.0,115,0.1537433155080214
+smooth,1,Seasonal Naive (52-week),4.0,76,0.10160427807486631
+smooth,2,Croston (alpha=0.1),0.0,41,0.05481283422459893
+smooth,2,Croston (alpha=0.1),0.5,137,0.18315508021390375
+smooth,2,Croston (alpha=0.1),1.0,156,0.20855614973262032
+smooth,2,Croston (alpha=0.1),1.5,112,0.1497326203208556
+smooth,2,Croston (alpha=0.1),2.0,79,0.10561497326203209
+smooth,2,Croston (alpha=0.1),3.0,82,0.10962566844919786
+smooth,2,Croston (alpha=0.1),4.0,141,0.18850267379679145
+smooth,2,Moving Average (4-week),0.0,9,0.012032085561497326
+smooth,2,Moving Average (4-week),0.5,57,0.07620320855614973
+smooth,2,Moving Average (4-week),1.0,200,0.26737967914438504
+smooth,2,Moving Average (4-week),1.5,147,0.196524064171123
+smooth,2,Moving Average (4-week),2.0,98,0.13101604278074866
+smooth,2,Moving Average (4-week),3.0,105,0.14037433155080214
+smooth,2,Moving Average (4-week),4.0,132,0.17647058823529413
+smooth,2,Seasonal Naive (52-week),0.0,143,0.19117647058823528
+smooth,2,Seasonal Naive (52-week),0.5,91,0.12165775401069519
+smooth,2,Seasonal Naive (52-week),1.0,90,0.12032085561497326
+smooth,2,Seasonal Naive (52-week),1.5,83,0.11096256684491979
+smooth,2,Seasonal Naive (52-week),2.0,89,0.11898395721925134
+smooth,2,Seasonal Naive (52-week),3.0,107,0.14304812834224598
+smooth,2,Seasonal Naive (52-week),4.0,145,0.19385026737967914
+smooth,3,Croston (alpha=0.1),0.0,69,0.09224598930481283
+smooth,3,Croston (alpha=0.1),0.5,122,0.16310160427807488
+smooth,3,Croston (alpha=0.1),1.0,126,0.16844919786096257
+smooth,3,Croston (alpha=0.1),1.5,107,0.14304812834224598
+smooth,3,Croston (alpha=0.1),2.0,61,0.08155080213903744
+smooth,3,Croston (alpha=0.1),3.0,93,0.12433155080213903
+smooth,3,Croston (alpha=0.1),4.0,170,0.22727272727272727
+smooth,3,Moving Average (4-week),0.0,11,0.014705882352941176
+smooth,3,Moving Average (4-week),0.5,54,0.07219251336898395
+smooth,3,Moving Average (4-week),1.0,149,0.19919786096256684
+smooth,3,Moving Average (4-week),1.5,142,0.18983957219251338
+smooth,3,Moving Average (4-week),2.0,96,0.12834224598930483
+smooth,3,Moving Average (4-week),3.0,119,0.1590909090909091
+smooth,3,Moving Average (4-week),4.0,177,0.23663101604278075
+smooth,3,Seasonal Naive (52-week),0.0,170,0.22727272727272727
+smooth,3,Seasonal Naive (52-week),0.5,75,0.10026737967914438
+smooth,3,Seasonal Naive (52-week),1.0,80,0.10695187165775401
+smooth,3,Seasonal Naive (52-week),1.5,84,0.11229946524064172
+smooth,3,Seasonal Naive (52-week),2.0,64,0.0855614973262032
+smooth,3,Seasonal Naive (52-week),3.0,95,0.1270053475935829
+smooth,3,Seasonal Naive (52-week),4.0,180,0.24064171122994651
+smooth,4,Croston (alpha=0.1),0.0,100,0.13368983957219252
+smooth,4,Croston (alpha=0.1),0.5,110,0.14705882352941177
+smooth,4,Croston (alpha=0.1),1.0,114,0.15240641711229946
+smooth,4,Croston (alpha=0.1),1.5,89,0.11898395721925134
+smooth,4,Croston (alpha=0.1),2.0,60,0.08021390374331551
+smooth,4,Croston (alpha=0.1),3.0,84,0.11229946524064172
+smooth,4,Croston (alpha=0.1),4.0,191,0.2553475935828877
+smooth,4,Moving Average (4-week),0.0,17,0.022727272727272728
+smooth,4,Moving Average (4-week),0.5,59,0.07887700534759358
+smooth,4,Moving Average (4-week),1.0,126,0.16844919786096257
+smooth,4,Moving Average (4-week),1.5,118,0.15775401069518716
+smooth,4,Moving Average (4-week),2.0,94,0.12566844919786097
+smooth,4,Moving Average (4-week),3.0,138,0.18449197860962566
+smooth,4,Moving Average (4-week),4.0,196,0.2620320855614973
+smooth,4,Seasonal Naive (52-week),0.0,199,0.2660427807486631
+smooth,4,Seasonal Naive (52-week),0.5,73,0.09759358288770054
+smooth,4,Seasonal Naive (52-week),1.0,69,0.09224598930481283
+smooth,4,Seasonal Naive (52-week),1.5,75,0.10026737967914438
+smooth,4,Seasonal Naive (52-week),2.0,55,0.07352941176470588
+smooth,4,Seasonal Naive (52-week),3.0,92,0.12299465240641712
+smooth,4,Seasonal Naive (52-week),4.0,185,0.24732620320855614
