@@ -171,14 +171,15 @@ arrives when the supplier delivers. Every order uses only what was known that we
   holidays, paydays and store traffic. It predicts not just the expected sales but how high they could
   go, and the store orders up to that level.
 
-Both are set to keep the promised share of customers served (90, 95 or 98 of 100). The settings were
+Both are tuned to the same fill target: the share of units customers wanted that were on the shelf,
+counted over all items together (90%, 95% or 98%). Single items can come out above or below it. The settings were
 chosen on August 2016 to February 2017 and then left alone for the replay, like a store would.
 
 ### For analysts
 
 The **Analyst** tab shows all seven methods (MA-4, seasonal naive, Croston, ARIMA, ETS, LightGBM median
 with an error-based buffer, LightGBM quantile), lets you change their settings, and links each number here
-to the project's measures: "customers who found it" is the unit fill rate, "days of stock" is average stock
+to the project's measures: "units on the shelf when wanted" is the unit fill rate, "days of stock" is average stock
 divided by average daily sales, "thrown away" is spoiled units. Shelf lives are assumptions: 1 week for
 bread, deli, prepared foods, seafood, meats and poultry, 2 for dairy, 3 for eggs. Weeks flagged as
 chain-wide stockouts or long dry spells are replayed but not counted. Chain-level numbers are weighted to
@@ -197,7 +198,7 @@ with gr.Blocks(title='Favorita inventory simulator') as demo:
             m_store = gr.Dropdown(bz.STORE_CHOICES, value=45, label='Store')
             m_item = gr.Dropdown(bz.products_for(45), value=370042, label='Product', scale=2)
             m_lead = gr.Radio(list(bz.LEADS), value='1 week', label='Supplier delivers in')
-            m_tgt = gr.Radio(list(bz.TARGETS), value='95 of 100 customers', label='Promise: item on the shelf for')
+            m_tgt = gr.Radio(list(bz.TARGETS), value='95%', label='Fill target: share of units on the shelf, all items together')
         m_head = gr.HTML()
         m_cards = gr.HTML()
         m_cal = gr.Plot(show_label=False)
@@ -207,7 +208,7 @@ with gr.Blocks(title='Favorita inventory simulator') as demo:
             l_state = gr.Dropdown(bz.STATES, value='All of Ecuador', label='Region')
             l_fam = gr.Dropdown(bz.FAMILIES, value='All products', label='Products')
             l_lead = gr.Radio(list(bz.LEADS), value='1 week', label='Supplier delivers in')
-            l_tgt = gr.Radio(list(bz.TARGETS), value='95 of 100 customers', label='Promise: item on the shelf for')
+            l_tgt = gr.Radio(list(bz.TARGETS), value='95%', label='Fill target: share of units on the shelf, all items together')
             l_sales = gr.Textbox(label='Optional: weekly sales of these products ($)', placeholder='e.g. 2500000')
         l_html = gr.HTML()
         with gr.Row():

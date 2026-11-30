@@ -14,7 +14,7 @@ NAMES = {TODAY: "Today's rule of thumb", SMART: 'Smart forecast'}
 C_TODAY, C_SMART = '#8a94a0', '#257de0'
 WEEK_COLORS = {'ok': '#2e9e5b', 'out': '#e0473f', 'waste': '#b7791f', 'skip': '#d9dee3'}
 POP = {'smooth': 0.861, 'erratic': 0.084, 'intermittent': 0.032, 'lumpy': 0.023}
-TARGETS = {'90 of 100 customers': 0.90, '95 of 100 customers': 0.95, '98 of 100 customers': 0.98}
+TARGETS = {'90%': 0.90, '95%': 0.95, '98%': 0.98}
 LEADS = {'1 week': 1, '2 weeks': 2, '3 weeks': 3, '4 weeks': 4}
 
 def nice(family):
@@ -95,8 +95,8 @@ def manager_view(store, item, lead_label, target_label):
     d_t, d_s = _days(s_t), _days(s_s)
     served_t, served_s = s_t['fill_rate'] * 100, s_s['fill_rate'] * 100
     # One-sentence story.
-    parts = [f"With the smart forecast, <b>{served_s:.0f} of 100 customers</b> found this item on the shelf "
-             f"(today's rule: {served_t:.0f})"]
+    parts = [f"With the smart forecast, <b>{served_s:.0f}% of the units customers wanted</b> were on the shelf "
+             f"(today's rule: {served_t:.0f}%)"]
     if np.isfinite(d_t) and d_t > 0:
         change = 1 - d_s / d_t
         word = 'less' if change >= 0 else 'more'
@@ -113,7 +113,7 @@ def manager_view(store, item, lead_label, target_label):
     head = (f'<div class="lead"><b>{nice(s_s["family"])} #{item}</b> at store {store} '
             f'({s_s["segment"]} demand, {life}). Feb to Aug 2017, replayed week by week.<br><br>{sent}</div>')
     cards = '<div class="kgrid">' + ''.join([
-        _card('Customers who found it (of 100)', f'{served_t:.0f}', f'{served_s:.0f}'),
+        _card('Units on the shelf when wanted', f'{served_t:.0f}%', f'{served_s:.0f}%'),
         _card('Days of stock on the shelf', f'{d_t:.1f}', f'{d_s:.1f}', 'average over 26 weeks'),
         _card('Customers turned away (units)', f"{s_t['lost']:,.0f}", f"{s_s['lost']:,.0f}"),
         _card('Thrown away (units)', f"{s_t['spoiled']:,.0f}", f"{s_s['spoiled']:,.0f}",
@@ -214,8 +214,8 @@ def leadership_view(state, family, lead_label, target_label, weekly_sales):
     blocks = [
         ('Stock freed up', f'{freed:.0%}',
          f"Shelves hold {cur[SMART]['days']:.1f} days of sales instead of {cur[TODAY]['days']:.1f}"),
-        ('Customers who find their item', f"{cur[SMART]['fill'] * 100:.0f} of 100",
-         f"Today's rule: {cur[TODAY]['fill'] * 100:.0f} of 100. Service stays at the promise."),
+        ('Units on the shelf when wanted', f"{cur[SMART]['fill'] * 100:.0f}%",
+         f"Today's rule: {cur[TODAY]['fill'] * 100:.0f}%. Both are tuned to the same fill target, counted over all items together."),
     ]
     if waste[TODAY] and waste[SMART] and waste[TODAY]['waste'] > 0:
         cut = 1 - waste[SMART]['waste'] / waste[TODAY]['waste']
@@ -252,7 +252,7 @@ def _cost_of_service(d, fam_key=None):
         ax.plot(xs, ys, color=c, marker='o', lw=2.5, ms=8, label=NAMES[m])
         ax.annotate(f'{ys[-1]:.1f} days', (xs[-1], ys[-1]), textcoords='offset points', xytext=(6, 0),
                     fontsize=9, color=c, va='center')
-    ax.set_xlabel('Customers who find their item (of 100)')
+    ax.set_xlabel('Units on the shelf when wanted (%)')
     ax.set_ylabel('Days of stock on shelves')
     ax.set_title('The price of better service', loc='left', fontweight='bold', fontsize=11)
     ax.grid(color='#e6e6e6')
@@ -282,14 +282,14 @@ def _by_family(d, tgt):
     for b, r in zip(bars, df.itertuples()):
         ax.text(max(b.get_width(), 0) + 1, b.get_y() + b.get_height() / 2,
                 f' {r.freed:.0%} stock ({days_txt(r.today)} → {days_txt(r.smart)} days), '
-                f'served {r.fill_t:.0f} → {r.fill_s:.0f} of 100',
+                f'served {r.fill_t:.0f}% → {r.fill_s:.0f}%',
                 va='center', fontsize=7.5, ha='left', color='#1b2631')
     ax.axvline(0, color='#5b6770', lw=1)
     ax.set_xlabel('Stock freed with the smart forecast (%)')
     ax.set_title('Where the savings are', loc='left', fontweight='bold', fontsize=11)
     ax.set_xlim(min(-5, df.freed.min() * 100 - 5), max(60, df.freed.max() * 100) + 75)
     ax.legend(handles=[Patch(color=C_SMART, label='Less stock'),
-                       Patch(color='#f2a600', label='More stock, but more customers served'),
+                       Patch(color='#f2a600', label='More stock, but more units served'),
                        Patch(color='#e0473f', label='More stock, same service')],
               loc='upper center', bbox_to_anchor=(0.45, -0.12), ncols=3, frameon=False, fontsize=8)
     for sp in ('top', 'right'):
