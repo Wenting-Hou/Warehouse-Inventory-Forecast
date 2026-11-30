@@ -5,7 +5,7 @@ Run from the repository root:
     python scripts/06_rq3_final.py --n 40 --leads 1 # quick check
 
 Agreed rules (Oct 27 and Nov 18 decisions):
-- Five policies: MA-4, seasonal naive, Croston and LightGBM median, each with
+- Seven policies: MA-4, seasonal naive, Croston, ARIMA, ETS and LightGBM median, each with
   a safety cushion z * sigma_e, where sigma_e is the RMSE of that method's own
   past forecast errors (L-week total for nonperishables, arrival week for
   perishables); and LightGBM quantile, where the forecast quantile itself is

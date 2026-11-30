@@ -250,3 +250,8 @@ outputs/
 *.duckdb
 *.7z
 *.zip
+
+# App data bundle (derived from the Kaggle data, lives on the Hugging Face Space and team Drive, never in Git)
+app/*.parquet
+app/*.csv
+app/*.png
