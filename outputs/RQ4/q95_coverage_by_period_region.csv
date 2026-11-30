@@ -1,0 +1,17 @@
+period,region,horizon,covered
+earthquake,Manabi and Esmeraldas,1,0.8987746403835908
+earthquake,Manabi and Esmeraldas,2,0.8750676041103299
+earthquake,Manabi and Esmeraldas,3,0.8616144975288303
+earthquake,Manabi and Esmeraldas,4,0.8671484157865481
+earthquake,rest of Ecuador,1,0.9320412049016258
+earthquake,rest of Ecuador,2,0.9286878364363672
+earthquake,rest of Ecuador,3,0.922954012083687
+earthquake,rest of Ecuador,4,0.9237672683271151
+normal,Manabi and Esmeraldas,1,0.9437862950058072
+normal,Manabi and Esmeraldas,2,0.9500792393026941
+normal,Manabi and Esmeraldas,3,0.9540334855403348
+normal,Manabi and Esmeraldas,4,0.9476702508960574
+normal,rest of Ecuador,1,0.9496531904319454
+normal,rest of Ecuador,2,0.9594644392580765
+normal,rest of Ecuador,3,0.9619625294067629
+normal,rest of Ecuador,4,0.9629246479343255

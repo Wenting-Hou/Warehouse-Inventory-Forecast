@@ -1,7 +1,7 @@
 project:
   name: favorita-demand-inventory
   seed: 19
-  status: chunk1_data_foundation
+  status: final_results
 
 data:
   source: Corporacion Favorita Grocery Sales Forecasting (Kaggle, 2017)
@@ -75,7 +75,7 @@ validation:
 features:
   lag_weeks: [1, 2, 3, 4, 8, 13, 26, 52]
   rolling_windows: [4, 8, 13, 26]
-  same_week_transactions_and_oil_allowed: false   # use lagged values only
+  same_week_transactions_and_oil_allowed: true    # week t values are known when the order is placed at the end of week t
 
 forecasting:
   cumulative_horizons_weeks: [1, 2, 3, 4]
@@ -83,24 +83,45 @@ forecasting:
     - moving_average
     - seasonal_naive
     - croston
-  primary_model: gradient_boosting
+  primary_model: lightgbm            # one global model per horizon, point and quantile objectives
   quantiles: [0.50, 0.75, 0.90, 0.95, 0.99]
+  point_forecast_reported: quantile_0.50   # the squared-error model runs 6 to 18% high, so the median is the point forecast
   clip_negative_predictions: true
-  retraining_schedule: null
+  sort_quantiles: true                     # fixes quantile crossing
+  retraining_schedule: expanding_window_per_fold_then_frozen_after_val3
 
 inventory:
   lead_times_weeks: [1, 2, 3, 4]
-  protection_horizon: lead_time_plus_review_interval
+  protection_horizon: lead_time      # an order placed at the end of week t covers weeks t+1 to t+L
   order_timing: end_of_week
   arrival_timing: start_of_week_t_plus_L
+  replenishment_policy:
+    nonperishable: order_up_to_lead_time_demand   # target = forecast of the L-week total + safety
+    perishable: arrival_week_demand               # target = forecast of week t+L + safety, minus stock still usable then
   fulfillment: lost_sales
   calibration_fill_rate_target: 0.95
   shortage_to_holding_cost_ratios: [2, 5, 10]
   quantity_rounding: ceiling        # check for items sold by weight (meats, poultry), where units are kilograms
-  initialization_rule: null
+  initialization_rule: mean_last_13_weeks_plus_one_sigma   # nonperishable: L weeks on hand; perishable: 1 week on hand plus 1 week arriving in each of weeks 1 to L-1; same for every method
   warmup_weeks: null
   report_actual_cost_savings: false
-  shelf_life_weeks_by_family: {}
+  issue_order: fifo
+  safety_stock:
+    method: own_forecast_errors       # z * RMSE of the method's own past errors (L-week total; arrival week for perishables)
+    error_window_weeks: 26            # calibration run: errors before calibration; test run: calibration errors
+    z_grid: [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6]
+    tuning_level: segment_perishable_lead_time_method
+    selection: lowest_setting_with_pooled_calibration_fill_at_target
+    quantile_policies_add_cushion: false   # the LightGBM quantile is the order-up-to level; the quantile is tuned instead of z
+  shelf_life_weeks_by_family:         # assumptions, not data; families not listed do not spoil
+    BREAD/BAKERY: 1
+    DELI: 1
+    PREPARED FOODS: 1
+    SEAFOOD: 1
+    MEATS: 1
+    POULTRY: 1
+    DAIRY: 2
+    EGGS: 3
 
 evaluation:
   point_metrics: [mae, wape, bias]
@@ -109,5 +130,11 @@ evaluation:
     - unit_fill_rate
     - average_on_hand
     - lost_units
-    - shortage_week_frequency
-  report_by_segment_and_location: true
+    - spoiled_units
+    - weeks_of_cover
+    - share_of_series_at_target
+  report_by: [segment, perishable, lead_time, family]
+  segment_weighting: population_shares   # sample is 750 per segment; overall numbers reweighted
+  population_shares: {smooth: 0.861, erratic: 0.084, intermittent: 0.032, lumpy: 0.023}
+  exclude_from_metrics: [exclude_week]
+  exclude_from_model_selection: [earthquake_week]

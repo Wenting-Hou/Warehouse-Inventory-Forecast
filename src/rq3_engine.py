@@ -248,8 +248,24 @@ def simulate(
     initial_pipeline=None,
     family=None,
     shelf_life_adjustment=0,
+    forecast_fn=None,
+    target_fn=None,
+    safety_sigma=None,
 ):
     """Weekly lost-sales simulation with FIFO and optional spoilage.
+
+    Optional hooks (defaults keep the original behaviour):
+    - forecast_fn(wk) returns the weekly forecasts for weeks
+      t+1..t+L made at the end of week wk, replacing the
+      internal benchmark forecast (used for LightGBM).
+    - target_fn(wk) returns the order-up-to target directly,
+      replacing forecast plus safety stock (quantile policy).
+    - safety_sigma is a fixed error scale from the method's own
+      past forecast errors. It replaces the demand standard
+      deviation: safety = safety_weeks * safety_sigma. For
+      nonperishables it is the RMSE of the L-week total
+      forecast, for perishables of the arrival-week forecast,
+      so no sqrt(L) is applied.
 
     Orders placed after week t arrive at start of week t+L.
     Initial stock is treated as a fresh batch at period start.
@@ -389,12 +405,21 @@ def simulate(
         if not exclude:
             hist.append(demand)
 
-              # 5. Forecast demand over the replenishment horizon.
-        forecasts = forecast_horizon(
-            hist,
-            model,
-            horizon=lead_time,
-        )
+        # 5. Forecast demand over the replenishment horizon.
+        if forecast_fn is not None:
+            forecasts = np.asarray(
+                forecast_fn(row.wk), dtype=float
+            )
+            if forecasts.shape != (lead_time,):
+                raise ValueError(
+                    "forecast_fn must return lead_time values"
+                )
+        else:
+            forecasts = forecast_horizon(
+                hist,
+                model,
+                horizon=lead_time,
+            )
 
         prediction = float(forecasts[0])
         lead_time_demand = float(forecasts.sum())
@@ -407,6 +432,11 @@ def simulate(
             if len(recent) > 1 else 0.0
         )
 
+        error_based = safety_sigma is not None
+
+        if error_based:
+            sigma = float(safety_sigma)
+
         on_order = sum(pipeline.values())
 
         # 6. Apply shelf-life-aware replenishment policy.
@@ -416,7 +446,9 @@ def simulate(
             replenishment_policy = "lead_time_demand"
 
             safety_stock = (
-                safety_weeks
+                safety_weeks * sigma
+                if error_based
+                else safety_weeks
                 * sigma
                 * math.sqrt(lead_time)
             )
@@ -446,6 +478,12 @@ def simulate(
                 lead_time=lead_time,
                 shelf_life=shelf_life,
             )
+
+        if target_fn is not None:
+            # Quantile policy: the forecast quantile is the
+            # order-up-to level, so no separate safety stock.
+            safety_stock = 0.0
+            target = math.ceil(max(0.0, float(target_fn(row.wk))))
 
         order = max(
             0.0,

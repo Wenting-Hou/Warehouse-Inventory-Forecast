@@ -1,0 +1,25 @@
+period,horizon,method,WAPE,relative_bias,group,region,n_obs
+normal,1,arima,0.2928409602498794,0.0599951431998462,Normal weeks,,
+normal,1,croston,0.2969686816389806,0.0642927257491211,Normal weeks,,
+normal,1,ets,0.2942426976578294,0.0525201555423694,Normal weeks,,
+normal,1,lgbm_median,0.2503335730492029,-0.0366932492285802,Normal weeks,,
+normal,1,ma4,0.2669284757091357,0.0145974212070618,Normal weeks,,
+normal,1,snaive,0.4521133041838572,0.0869842880433354,Normal weeks,,
+earthquake,1,arima,0.3348182470520743,-0.0100174056300534,Earthquake weeks,,
+earthquake,1,croston,0.3151454368230556,-0.0314690324087165,Earthquake weeks,,
+earthquake,1,ets,0.3393931515644289,-0.0160063344677697,Earthquake weeks,,
+earthquake,1,lgbm_median,0.2906702856621292,-0.0911513587992326,Earthquake weeks,,
+earthquake,1,ma4,0.3291942532473128,-0.0152915394531634,Earthquake weeks,,
+earthquake,1,snaive,0.4699480313743389,0.0091743165739863,Earthquake weeks,,
+,1,arima,0.3324126452188649,-0.0035250156942183,"Quake weeks, rest of Ecuador",rest of Ecuador,20483.0
+,1,croston,0.3116634225440348,-0.0239581835664982,"Quake weeks, rest of Ecuador",rest of Ecuador,20483.0
+,1,ets,0.336837997395674,-0.0098054556150684,"Quake weeks, rest of Ecuador",rest of Ecuador,20483.0
+,1,lgbm_median,0.287550077808719,-0.0873093597383346,"Quake weeks, rest of Ecuador",rest of Ecuador,20483.0
+,1,ma4,0.327121639732149,-0.0105988794612568,"Quake weeks, rest of Ecuador",rest of Ecuador,20483.0
+,1,snaive,0.4664342990495651,0.0207218086655535,"Quake weeks, rest of Ecuador",rest of Ecuador,20483.0
+,1,arima,0.3799178788375062,-0.1532831669469485,"Quake weeks, Manabi and Esmeraldas",Manabi and Esmeraldas,1877.0
+,1,croston,0.3910049956588431,-0.1791070764744568,"Quake weeks, Manabi and Esmeraldas",Manabi and Esmeraldas,1877.0
+,1,ets,0.3918377222236983,-0.1457237491172149,"Quake weeks, Manabi and Esmeraldas",Manabi and Esmeraldas,1877.0
+,1,lgbm_median,0.3555249973338557,-0.1685842488800107,"Quake weeks, Manabi and Esmeraldas",Manabi and Esmeraldas,1877.0
+,1,ma4,0.3725313630704705,-0.109575141264188,"Quake weeks, Manabi and Esmeraldas",Manabi and Esmeraldas,1877.0
+,1,snaive,0.5410941321172597,-0.2362198504696084,"Quake weeks, Manabi and Esmeraldas",Manabi and Esmeraldas,1877.0

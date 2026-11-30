@@ -1,0 +1,49 @@
+{
+  "n_series": 2989,
+  "leads": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "arima",
+    "croston",
+    "ets",
+    "lgbm_median",
+    "lgbm_quantile",
+    "ma4",
+    "snaive"
+  ],
+  "target_fill": 0.95,
+  "z_grid": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    4,
+    5,
+    6
+  ],
+  "quantiles": [
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "error_window": 26,
+  "selection": "lowest setting with pooled calib fill >= 95% per segment x perishable x L x method",
+  "safety": "z * RMSE of own forecast errors (L-week total; arrival week for perishables)",
+  "quantile_policy": "order-up-to = LightGBM quantile of L-week total; perishable: Q(L) - median(L-1)",
+  "population_shares": {
+    "smooth": 0.861,
+    "erratic": 0.084,
+    "intermittent": 0.032,
+    "lumpy": 0.023
+  },
+  "runtime_s": 1196
+}
