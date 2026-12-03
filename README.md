@@ -27,6 +27,11 @@ how regularly a product sells?
 - **Earthquake (RQ4).** All methods got worse in the earthquake weeks; LightGBM stayed best
   (WAPE 25.0% to 29.1% one week ahead, MA-4 26.7% to 32.9%).
 
+## Report
+
+The final report is `report/DSBA_6156_Final_Report.pdf`. Every number in it comes from the scripts and
+output tables in this repository (see Pipeline below).
+
 ## Live app
 
 https://timagonch-favorita-inventory-simulator.hf.space
@@ -43,7 +48,7 @@ views for a store manager and for leadership. Code is in `app/` (see `app/README
 | `scripts/` | The pipeline, run in the order below |
 | `tests/` | `python -m pytest -q` |
 | `outputs/` | Result tables and figures (small CSV and PNG files only) |
-| `report/` | Scripts that built the first report and slide drafts |
+| `report/` | Final report (PDF), plus the scripts that built the first report and slide drafts |
 | `app/` | The Hugging Face Space app (code only) |
 | `data/` | Not in Git, see `data/README.md`, `data/FEATURES.md` and `data/FORECASTS.md` |
 
@@ -63,17 +68,20 @@ Run from the repository root.
 | 8 | `scripts/06_rq3_final.py` | Final RQ3 run: 7 policies, lead times 1 to 4 weeks (`outputs/RQ3/final`) |
 | 9 | `scripts/07_rq4_earthquake.py` | Earthquake comparison (`outputs/RQ4`) |
 | 10 | `scripts/08_report_figures.py` | Report and slide figures (`outputs/report_figures`) |
+| 11 | `scripts/09_shelf_life_sensitivity.py` | Shelf-life sensitivity for fresh food (`outputs/RQ3/shelf_life_sensitivity`) |
 
 `scripts/04_run_real_series.py` and `scripts/visualisation_NOT_IN_USE/` are the earlier RQ3 version,
-kept for the record (see `README_RQ3.md`).
+kept for the record (see `README_RQ3.md`). `Project_knowledge.md` is the September planning document,
+also kept for the record; where it differs from this README or the report, the report is current.
 
 ## Data
 
 Corporación Favorita Grocery Sales Forecasting (Kaggle):
 https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting
 
-Raw and processed data are never stored in Git. Get them from the team Drive folder or rebuild them
-with the pipeline above.
+Raw and processed data are never stored in Git. Download the Kaggle files into `data/raw` and rebuild
+everything with the pipeline above (`data/README.md` has the steps). The team also keeps a copy of the
+processed files on a private Drive folder.
 
 ## Setup
 

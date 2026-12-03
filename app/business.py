@@ -115,7 +115,7 @@ def manager_view(store, item, lead_label, target_label):
     cards = '<div class="kgrid">' + ''.join([
         _card('Units on the shelf when wanted', f'{served_t:.0f}%', f'{served_s:.0f}%'),
         _card('Days of stock on the shelf', f'{d_t:.1f}', f'{d_s:.1f}', 'average over 26 weeks'),
-        _card('Customers turned away (units)', f"{s_t['lost']:,.0f}", f"{s_s['lost']:,.0f}"),
+        _card('Units not sold (shelf empty)', f"{s_t['lost']:,.0f}", f"{s_s['lost']:,.0f}"),
         _card('Thrown away (units)', f"{s_t['spoiled']:,.0f}", f"{s_s['spoiled']:,.0f}",
               '' if perish else 'not a perishable item'),
     ]) + '</div>'
